@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight, BookOpen, ChartColumn, Layers, ListChecks, MonitorSmartphone, Moon, Printer, Search, Sigma, Timer,
@@ -49,10 +50,53 @@ const EXTRAS = [
   [MonitorSmartphone, '#34c759', 'Any device', 'Laptop, tablet or phone.'],
 ];
 
+// An inverted (∩-shaped) arc across the hero, with a glowing dot that travels along it from left to right.
+function HeroArc() {
+  const dot = useRef(null);
+  useEffect(() => {
+    const el = dot.current;
+    if (!el) return undefined;
+    const place = (u) => {
+      const th = Math.PI * (1 - u); // π at the left end, 0 at the right end
+      el.style.left = `${50 * (1 + Math.cos(th))}%`;
+      el.style.top = `${100 * (1 - Math.sin(th))}%`;
+      el.style.opacity = String(Math.min(1, u * 8, (1 - u) * 8));
+    };
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { place(0.5); return undefined; }
+    const DURATION = 9000;
+    let raf = 0;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = ((now - start) % DURATION) / DURATION;
+      place(0.5 - 0.5 * Math.cos(Math.PI * t)); // ease in and out along the arc
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  return (
+    <div className="l-arc" aria-hidden="true">
+      <svg viewBox="0 0 1000 400" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="arc-stroke" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#8fb0ff" stopOpacity="0" />
+            <stop offset=".2" stopColor="#8fb0ff" stopOpacity=".55" />
+            <stop offset=".5" stopColor="#ffffff" stopOpacity=".75" />
+            <stop offset=".8" stopColor="#8fb0ff" stopOpacity=".55" />
+            <stop offset="1" stopColor="#8fb0ff" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path d="M0 400 A500 400 0 0 1 1000 400" fill="none" stroke="url(#arc-stroke)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <span className="l-arc-dot" ref={dot} />
+    </div>
+  );
+}
+
 function Browser({ src, alt }) {
   return (
     <div className="browser">
-      <div className="browser-bar"><i /><i /><i /><span>mixro.github.io/minotes-website</span></div>
+      <div className="browser-bar"><i /><i /><i /><span>micademy.micepdev.com</span></div>
       <img src={img(src)} alt={alt} loading="lazy" />
     </div>
   );
@@ -62,13 +106,13 @@ export default function Landing() {
   return (
     <div className="landing">
       <section className="l-hero">
+        <HeroArc />
         <div className="l-hero-inner">
           <img className="l-icon" src={`${BASE}icon.svg`} alt="MiCademy app icon" width="112" height="112" />
           <h1 className="l-title">Your semester.<br />Beautifully organised.</h1>
           <p className="l-lead">Notes, quizzes, flashcards and formula sheets for every Electrical Engineering module, all in one place.</p>
           <div className="l-ctas">
             <Link className="btn large" to="/modules">Start studying<ArrowRight size={18} /></Link>
-            <a className="btn large ghost" href="#features">See what&rsquo;s inside</a>
           </div>
           <div className="l-devices">
             <Browser src="hero-desktop.jpg" alt="MiCademy showing a chapter on DC motor drives" />

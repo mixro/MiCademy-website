@@ -44,7 +44,7 @@ The workflow in `.github/workflows/deploy.yml` builds the site and publishes it 
 
 1. On GitHub open **Settings → Pages**.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Push to `main` (or run the workflow from the **Actions** tab). The site appears at `https://mixro.github.io/minotes-website/`.
+3. Push to `main` (or run the workflow from the **Actions** tab). The site is live at [micademy.micepdev.com](https://micademy.micepdev.com/).
 
 ## Adding your own notes
 
