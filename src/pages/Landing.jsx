@@ -63,7 +63,7 @@ function HeroArc() {
       el.style.opacity = String(Math.min(1, u * 8, (1 - u) * 8));
     };
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { place(0.5); return undefined; }
-    const DURATION = 20000;
+    const DURATION = 35000;
     let raf = 0;
     const start = performance.now();
     const tick = (now) => {
