@@ -63,7 +63,7 @@ export default function Landing() {
     <div className="landing">
       <section className="l-hero">
         <div className="l-hero-inner">
-          <img className="l-icon" src={`${BASE}icon.svg`} alt="MiNOTES app icon" width="112" height="112" />
+          <img className="l-icon" src={`${BASE}icon.svg`} alt="MiCademy app icon" width="112" height="112" />
           <h1 className="l-title">Your semester.<br />Beautifully organised.</h1>
           <p className="l-lead">Notes, quizzes, flashcards and formula sheets for every Electrical Engineering module, all in one place.</p>
           <div className="l-ctas">
@@ -71,9 +71,9 @@ export default function Landing() {
             <a className="btn large ghost" href="#features">See what&rsquo;s inside</a>
           </div>
           <div className="l-devices">
-            <Browser src="hero-desktop.jpg" alt="MiNOTES showing a chapter on DC motor drives" />
+            <Browser src="hero-desktop.jpg" alt="MiCademy showing a chapter on DC motor drives" />
             <div className="phone">
-              <img src={img('hero-phone.jpg')} alt="MiNOTES modules list on a phone in dark mode" />
+              <img src={img('hero-phone.jpg')} alt="MiCademy modules list on a phone in dark mode" />
             </div>
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function Landing() {
           <img className="l-icon sm" src={`${BASE}icon.svg`} alt="" width="88" height="88" />
           <h2 className="l-h2">Start studying smarter.</h2>
           <p className="l-text">Free, fast and ready on any device.</p>
-          <Link className="btn large" to="/modules">Open MiNOTES<ArrowRight size={18} /></Link>
+          <Link className="btn large" to="/modules">Open MiCademy<ArrowRight size={18} /></Link>
         </div>
       </section>
     </div>

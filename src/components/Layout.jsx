@@ -12,7 +12,7 @@ export const Logo = ({ size = 28, className = '' }) => (
   </span>
 );
 
-export const Wordmark = ({ className = '' }) => <span className={`wordmark ${className}`}>Mi<em>NOTES</em></span>;
+export const Wordmark = ({ className = '' }) => <span className={`wordmark ${className}`}>Mi<em>Cademy</em></span>;
 
 const isDark = () => {
   const t = document.documentElement.dataset.theme;
@@ -51,7 +51,7 @@ export default function Layout() {
       <a className="skip" href="#main">Skip to content</a>
       <header className={`nav ${landing ? 'nav-landing' : ''}`}>
         <div className="nav-inner">
-          <Link className="brand" to="/" aria-label="MiNOTES home">
+          <Link className="brand" to="/" aria-label="MiCademy home">
             <Logo size={28} />
             <Wordmark />
           </Link>

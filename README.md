@@ -1,4 +1,4 @@
-# MiNOTES
+# MiCademy
 
 Notes, quizzes, flashcards and formula sheets for every module of the Electrical Engineering semester, in one clean, Apple-style website.
 
@@ -14,7 +14,7 @@ Notes, quizzes, flashcards and formula sheets for every module of the Electrical
 
 ## Features
 
-- **Landing page** with real screenshots of the app, plus the MiNOTES app icon (default, dark and tinted versions)
+- **Landing page** with real screenshots of the app, plus the MiCademy app icon (default, dark and tinted versions)
 - Professional [Lucide](https://lucide.dev) icons throughout (ISC licence)
 - **Notes reader** with chapters, maths (KaTeX), tables and a "Mark as done" button
 - **Quizzes** in two modes: Practice (instant feedback and explanations) and Exam (shuffled and timed)
