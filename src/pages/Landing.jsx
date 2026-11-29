@@ -50,43 +50,66 @@ const EXTRAS = [
   [MonitorSmartphone, '#34c759', 'Any device', 'Laptop, tablet or phone.'],
 ];
 
-// An inverted (∩-shaped) arc across the hero, with a glowing dot that travels along it from left to right.
+// An inverted (∩-shaped) arc across the hero: the top slice of a true circle (never stretched into an oval),
+// running past both screen edges, with a glowing dot that glides along it from left to right without pausing.
 function HeroArc() {
+  const box = useRef(null);
+  const path = useRef(null);
   const dot = useRef(null);
   useEffect(() => {
-    const el = dot.current;
+    const el = box.current;
     if (!el) return undefined;
-    const place = (u) => {
-      const th = Math.PI * (1 - u); // π at the left end, 0 at the right end
-      el.style.left = `${50 * (1 + Math.cos(th))}%`;
-      el.style.top = `${100 * (1 - Math.sin(th))}%`;
-      el.style.opacity = String(Math.min(1, u * 8, (1 - u) * 8));
+    let geo = null;
+    const layout = () => {
+      const W = el.clientWidth;
+      const H = el.clientHeight;
+      // Shallow on phones, fuller on wide screens.
+      const k = Math.min(1, Math.max(0, (W - 480) / 600));
+      const h = Math.min(H, W * (0.2 + 0.22 * k)); // height of the visible slice
+      const c = (W / 2) * (1.12 - 0.06 * k); // half-width, a little past each edge
+      const R = (c * c + h * h) / (2 * h);
+      geo = { W, R, phi0: Math.asin(c / R) };
+      el.querySelector('svg').setAttribute('viewBox', `0 0 ${W} ${H}`);
+      path.current.setAttribute('d', `M${W / 2 - c} ${h} A${R} ${R} 0 0 1 ${W / 2 + c} ${h}`);
     };
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { place(0.5); return undefined; }
+    const place = (u) => {
+      if (!geo) return;
+      const phi = geo.phi0 * (2 * u - 1);
+      dot.current.style.transform = `translate(${geo.W / 2 + geo.R * Math.sin(phi)}px, ${geo.R * (1 - Math.cos(phi))}px)`;
+      dot.current.style.opacity = '1';
+    };
+    layout();
+    const ro = new ResizeObserver(layout);
+    ro.observe(el);
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      place(0.5);
+      const keep = new ResizeObserver(() => place(0.5));
+      keep.observe(el);
+      return () => { ro.disconnect(); keep.disconnect(); };
+    }
     const DURATION = 35000;
     let raf = 0;
     const start = performance.now();
     const tick = (now) => {
-      const t = ((now - start) % DURATION) / DURATION;
-      place(0.5 - 0.5 * Math.cos(Math.PI * t)); // ease in and out along the arc
+      place(((now - start) % DURATION) / DURATION); // constant speed, straight into the next pass
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); };
   }, []);
   return (
-    <div className="l-arc" aria-hidden="true">
-      <svg viewBox="0 0 1000 400" preserveAspectRatio="none">
+    <div className="l-arc" ref={box} aria-hidden="true">
+      <svg>
         <defs>
           <linearGradient id="arc-stroke" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#8fb0ff" stopOpacity="0" />
-            <stop offset=".2" stopColor="#8fb0ff" stopOpacity=".55" />
+            <stop offset=".22" stopColor="#8fb0ff" stopOpacity=".55" />
             <stop offset=".5" stopColor="#ffffff" stopOpacity=".75" />
-            <stop offset=".8" stopColor="#8fb0ff" stopOpacity=".55" />
+            <stop offset=".78" stopColor="#8fb0ff" stopOpacity=".55" />
             <stop offset="1" stopColor="#8fb0ff" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path d="M0 400 A500 400 0 0 1 1000 400" fill="none" stroke="url(#arc-stroke)" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+        <path ref={path} fill="none" stroke="url(#arc-stroke)" strokeWidth="1.5" />
       </svg>
       <span className="l-arc-dot" ref={dot} />
     </div>
