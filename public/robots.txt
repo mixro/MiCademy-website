@@ -1,0 +1,6 @@
+# MiCademy: all public study content may be crawled and indexed,
+# including by search engines and AI assistants.
+User-agent: *
+Allow: /
+
+Sitemap: https://micademy.micepdev.com/sitemap.xml

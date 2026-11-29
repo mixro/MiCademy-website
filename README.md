@@ -1,4 +1,4 @@
-# MiNOTES
+# MiCademy
 
 Notes, quizzes, flashcards and formula sheets for every module of the Electrical Engineering semester, in one clean, Apple-style website.
 
@@ -14,7 +14,7 @@ Notes, quizzes, flashcards and formula sheets for every module of the Electrical
 
 ## Features
 
-- **Landing page** with real screenshots of the app, plus the MiNOTES app icon (default, dark and tinted versions)
+- **Landing page** with real screenshots of the app, plus the MiCademy app icon (default, dark and tinted versions)
 - Professional [Lucide](https://lucide.dev) icons throughout (ISC licence)
 - **Notes reader** with chapters, maths (KaTeX), tables and a "Mark as done" button
 - **Quizzes** in two modes: Practice (instant feedback and explanations) and Exam (shuffled and timed)
@@ -44,7 +44,7 @@ The workflow in `.github/workflows/deploy.yml` builds the site and publishes it 
 
 1. On GitHub open **Settings → Pages**.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Push to `main` (or run the workflow from the **Actions** tab). The site appears at `https://mixro.github.io/minotes-website/`.
+3. Push to `main` (or run the workflow from the **Actions** tab). The site is live at [micademy.micepdev.com](https://micademy.micepdev.com/).
 
 ## Adding your own notes
 
