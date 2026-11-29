@@ -499,6 +499,12 @@ a.row:hover { background: color-mix(in srgb, var(--bg-sunken) 55%, transparent);
 .prose .fig { margin: 24px 0; padding: 18px 18px 12px; background: var(--bg-elev); border-radius: var(--radius); box-shadow: var(--shadow); }
 .prose .fig svg { display: block; width: 100%; height: auto; overflow: visible; border-radius: 0; }
 .prose .fig figcaption { font-size: 14px; color: var(--ink-3); margin-top: 10px; line-height: 1.45; }
+.prose .fig.img { text-align: center; }
+.prose .fig.img img { display: block; margin: 0 auto; width: 100%; height: auto; max-width: 720px; border-radius: 0; box-shadow: none; }
+.prose .fig.img.narrow img { max-width: 400px; }
+.prose .fig.img figcaption { text-align: left; }
+:root[data-theme="dark"] .prose .fig.img img { filter: invert(1) brightness(.92); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .prose .fig.img img { filter: invert(1) brightness(.92); } }
 .fig .d-ax { stroke: var(--ink-2); stroke-width: 1.6; fill: none; }
 .fig .d-fill { fill: var(--ink-2); }
 .fig .d-mut { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 4; fill: none; }

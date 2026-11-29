@@ -43,6 +43,8 @@ When a motor drives a mechanical load, the system settles where the **motor curv
 3. **Quadrant III:** speed and torque are both reversed relative to quadrant I, so the machine **motors in reverse**. *Example:* a bi-directional grinder works in quadrants I and III.
 4. **Quadrant IV:** torque is as in quadrant I but speed reverses. Power flows from the load to the machine, which works as a **generator**. *Example:* a lift going **down**: speed reverses, torque direction does not.
 
+<figure class="fig img"><img src="images/ed/four-quadrant-power-flow.png" width="960" height="585" loading="lazy" alt="Motor M coupled to a load in each of the four quadrants, showing the directions of speed ω, motor torque Tm, load torque Tl and power flow."><figcaption>Power flow in the four quadrants. In I and III the motor torque Tm acts with the speed ω, so power flows from the motor to the load (motoring). In II and IV Tm opposes ω, so power flows from the load back to the motor (braking).</figcaption></figure>
+
 ### Practical example: the hoist (lift)
 
 - A rope wound on a drum on the motor shaft carries the **cage** at one end and a **counterweight** at the other.
@@ -54,6 +56,8 @@ When a motor drives a mechanical load, the system settles where the **motor curv
 | Loaded | Down | IV · reverse braking (the load drives the motor) |
 | Empty | Up | II · forward braking (the counterweight drives the motor) |
 | Empty | Down | III · reverse motoring |
+
+<figure class="fig img narrow"><img src="images/ed/four-quadrant-hoist.png" width="420" height="381" loading="lazy" alt="A hoist in four quadrants: loaded cage going up (I), empty cage going up (II), empty cage going down (III) and loaded cage going down (IV), with the counterweight, speed ωm, motor torque T and load torque Tl."><figcaption>Four-quadrant operation of a motor driving a hoist. The load torque line Tl1 is for a loaded cage (quadrants I and IV) and Tl2 for an empty cage (quadrants II and III).</figcaption></figure>
 
 ## Starting electric motors
 
