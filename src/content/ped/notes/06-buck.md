@@ -72,6 +72,35 @@ $$\frac{V_c}{E} = K\left[-1 + \sqrt{1 + \frac{2}{K}}\right], \qquad \delta_2 = \
 
 In DCM the output voltage depends on the load ($K$ contains $R$), so it is no longer just $\delta E$.
 
+## Choppers: principle, devices and uses
+
+A **chopper** is a high-speed switch that connects the load to the source and disconnects it again at a high rate. The output is a "chopped" voltage whose average can be varied. Because the device is either fully on or fully off, a chopper is **very efficient**. This is also why choppers are used in DC voltage regulators.
+
+**Devices.** For low power: GTO, IGBT, power BJT or power MOSFET. For high power: thyristor (SCR). Circuit diagrams draw the device as a **switch in a dotted box**. When the switch is closed, current flows only in the direction of the arrow.
+
+**Step-down chopper with a resistive load.** With the switch (CH) on for $T_{ON}$ of every period $T$, the load sees $V_s$ while CH is on and 0 while it is off. With $\delta = T_{ON}/T$ (written $D$ in the slides):
+
+$$\begin{aligned} V_o &= \frac{1}{T}\int_0^{T_{ON}} V_s\,dt = \delta V_s \\ V_{or} &= \sqrt{\frac{1}{T}\int_0^{T_{ON}} V_s^2\,dt} = \sqrt{\delta}\,V_s \\ R_i &= \frac{V_s}{I_{s,avg}} = \frac{V_s}{\delta V_s/R} = \frac{R}{\delta} \end{aligned}$$
+
+$R_i$ is the effective input resistance the source sees. As $\delta$ goes from 0 to 1, $V_o$ goes from 0 to $V_s$, so the output is never above the input. For an inductive load, a **freewheeling diode** across the load carries the current while the switch is off.
+
+**Step-up chopper.** While CH is on, it shorts the inductor across the source, and the inductor current rises by $\Delta I = \dfrac{V_s}{L}T_{ON}$. When CH turns off, the inductor voltage adds to the source, and the current falls by $\Delta I = \dfrac{V_o - V_s}{L}T_{OFF}$. Equating the two:
+
+$$V_sT_{ON} = (V_o - V_s)T_{OFF} \;\Rightarrow\; V_o = \frac{V_s}{1 - \delta}$$
+
+In the ideal case $V_o$ ranges from $V_s$ up to infinity as $\delta \to 1$. In practice losses limit it (see *The boost converter*).
+
+**Advantages:** high efficiency, fast response, little maintenance, compact size, smooth control, and lower cost than a motor-generator set.
+
+**Applications:**
+
+- DC motor drives from a DC supply;
+- battery-operated vehicles;
+- switched-mode power supplies;
+- battery chargers fed by an uncontrolled rectifier;
+- traction drives, which use **four-quadrant choppers** to recover braking energy;
+- lighting and lamp control.
+
 ## Worked example: inductance for continuous current
 
 *A buck chopper operating at 10 kHz supplies 100 W at 12 V to a load from a 20 V source. Find (a) the inductance for continuous inductor current, (b) $I_{max} - I_{min}$.*
@@ -81,6 +110,66 @@ $I_o = 100/12 = 8.33$ A; $R = 12/8.33 = 1.44\ \Omega$; $\delta = 12/20 = 0.6$; $
 **(a)** $L = \dfrac{TR}{2}(1 - \delta) = \dfrac{0.0001 \times 1.44}{2}(0.4) = 28.8\ \mu$H.
 
 **(b)** $I_{max} - I_{min} = \dfrac{(20 - 12)(0.6)(0.0001)}{28.8 \times 10^{-6}} = 16.67$ A. At the critical inductance $I_{min} = 0$, so $I_{max} = 2I_o = 16.67$ A, as expected.
+
+## Buck converter design
+
+The table gives the design equations for a buck converter in CCM. $D_{max}$ occurs at the lowest input voltage and $D_{min}$ at the highest. $R_{max} = V_o/I_{o,min}$ is the load at the **lightest** current that must still be in CCM.
+
+| # | Quantity | Equation |
+|---|---|---|
+| 1 | Maximum (average) switch current | $I_{sw,max} = I_{o,max}\,D$ |
+| 2 | Maximum switch voltage | $V_{sw,max} = V_{dc,max}$ |
+| 3 | Peak inductor current at light load | $I_{L,max} = V_o\left[\dfrac{1}{R_{max}} + \dfrac{1 - D_{max}}{2Lf}\right]$ |
+| 4 | Critical inductance | $L_c = \dfrac{(1 - D_{max})R_{max}}{2f}$ |
+| 5 | Diode peak inverse voltage | $V_{PIV} = V_{RRM} = V_{dc,max}$ |
+| 6 | Diode (average) current | $I_{F,max} \ge I_{o,max}(1 - D_{min})$ |
+| 7 | Minimum capacitance | $C = \dfrac{1 - D_{min}}{8Lf^2\,(\Delta V_o/V_o)}$ |
+| 8 | rms capacitor current | $I_{C,rms} = \dfrac{(1 - D_{min})V_o}{2\sqrt3\,Lf} = \dfrac{\Delta I_L}{\sqrt{12}}$ |
+| 9 | Capacitor voltage rating | $V_{C,max} = V_o + \Delta V_o/2$ |
+
+**Choosing the numbers:**
+
+- $I_{o,min}$ is usually taken as **10% of full load**, the lightest load that must stay in CCM. Equivalently, it can be set from the largest ripple you will accept: $I_{o,min} = \Delta I_L/2$.
+- The switching frequency $f$ is the designer's choice. $L_c$ is **inversely proportional to $f$**, so a higher frequency means a smaller inductor and a smaller converter. The price is higher switching losses.
+- Row 3 is the peak at the light load $R_{max}$. The inductor and switch must also carry the **full-load peak**, $I_{o,max} + \Delta I_L/2$. Check both.
+
+### Worked example: buck converter, 12 V to 2.5 V at 1 A
+
+*Given $V_{dc} = 12$ V, $V_o = 2.5$ V, $I_{o,max} = 1$ A, $I_{o,ccm} = 0.1$ A (10%), output ripple 1%, $f = 50$ kHz.*
+
+- Duty cycle: $D = \dfrac{2.5}{12} = 0.208$.
+- Lightest CCM load: $R_{max} = \dfrac{2.5}{0.1} = 25\ \Omega$.
+- Critical inductance: $L_c = \dfrac{(1 - 0.208)(25)}{2 \times 50\,000} = 198\ \mu$H. **Choose 200 µH.**
+- Ripple with 200 µH: $\Delta I_L = \dfrac{V_o(1 - D)}{Lf} = \dfrac{2.5 \times 0.792}{200\ \mu\text{H} \times 50\,000} = 0.198$ A.
+- Peak inductor current at light load (row 3): $2.5\left[\dfrac{1}{25} + \dfrac{0.792}{2 \times 200\ \mu\text{H} \times 50\,000}\right] = 2.5(0.04 + 0.0396) = 0.199$ A. This is $0.1 + 0.099$: at the CCM boundary the current just touches zero.
+- Peak inductor current at **full load**: $1 + 0.099 = 1.10$ A. Rate the inductor and the MOSFET for at least this.
+- Capacitance (row 7): $C = \dfrac{0.792}{8 \times 200\ \mu\text{H} \times (50\,000)^2 \times 0.01} = 19.8\ \mu$F. Choose a standard **22 µF**.
+- Capacitor: $I_{C,rms} = 0.198/\sqrt{12} = 57$ mA, voltage $2.5 + 0.0125 \approx 2.51$ V. A 6.3 V or 10 V part gives margin.
+- Diode: $V_{RRM} = 12$ V; $I_F = 1 \times (1 - 0.208) = 0.792$ A.
+- MOSFET: $V_{sw,max} = 12$ V; average current $1 \times 0.208 = 0.208$ A (peak 1.10 A).
+
+### Worked example: buck converter, 24 V, D = 0.65
+
+*$V_{dc} = 24$ V, $D = 0.65$, $L = 25\ \mu$H, $C = 15\ \mu$F, $R_L = 10\ \Omega$, $f = 100$ kHz. Find $V_o$ and the minimum and maximum inductor current.*
+
+- $V_o = DV_s = 0.65 \times 24 = 15.6$ V, so $I_o = 15.6/10 = 1.56$ A.
+- $\Delta I_L = \dfrac{D(1 - D)V_s}{fL} = \dfrac{0.65 \times 0.35 \times 24}{100\,000 \times 25\ \mu\text{H}} = 2.184$ A, so $\Delta I_L/2 = 1.092$ A.
+- $I_{L,min} = 1.56 - 1.092 = 0.468$ A; $I_{L,max} = 1.56 + 1.092 = 2.652$ A.
+- $I_{L,min} > 0$, so the converter is in **CCM**.
+- *(Added)* Output ripple: $\dfrac{\Delta V_o}{V_o} = \dfrac{1 - D}{8LCf^2} = \dfrac{0.35}{8 \times 25\ \mu\text{H} \times 15\ \mu\text{F} \times (100\,000)^2} = 1.17\%$, about 0.18 V.
+
+> **Correction to the Lecture 7 slide.** The slide prints $V_o = 15.5$ V, but $0.65 \times 24 = 15.6$ V. The slide's own next line uses 15.6 V, so its current results are right. The slide also writes $\mu$H and $\mu$F as "H" and "F" in places: $L$ is 25 µH and $C$ is 15 µF.
+
+### Assignment 1 (Lecture 7): 60 V to 12 V, 50 W, efficiency above 90%
+
+*Design a buck converter with $V_{in} = 60$ V, $V_o = 12$ V, $P_{out} = 50$ W and efficiency above 90%, then simulate it in PSpice. (In the slides this is an individual, hand-written assignment.)* Here is a starting design using the table, with these assumed choices: $f = 100$ kHz, CCM down to 10% load, and 1% output ripple.
+
+- $D = 12/60 = 0.2$; $I_{o,max} = 50/12 = 4.17$ A; $R = 12/4.17 = 2.88\ \Omega$.
+- 10% load: $I_{o,min} = 0.417$ A, $R_{max} = 28.8\ \Omega$; $L_c = \dfrac{0.8 \times 28.8}{2 \times 100\,000} = 115\ \mu$H. **Choose 120 µH.**
+- $\Delta I_L = \dfrac{12 \times 0.8}{120\ \mu\text{H} \times 100\,000} = 0.8$ A; full-load peak $4.17 + 0.4 = 4.57$ A.
+- $C = \dfrac{0.8}{8 \times 120\ \mu\text{H} \times (100\,000)^2 \times 0.01} = 8.3\ \mu$F. **Choose 10 µF.**
+- MOSFET: 60 V (pick at least a 100 V part), average current $4.17 \times 0.2 = 0.83$ A, peak 4.57 A. Diode: 60 V, average current $4.17 \times 0.8 = 3.33$ A; a Schottky diode keeps the conduction loss low.
+- **Efficiency budget:** $P_{in} \le 50/0.9 = 55.6$ W, so all the losses together (switch, diode, inductor, capacitor) must stay **below 5.6 W**. The diode is the largest: at $V_F \approx 0.5$ V it loses about $0.5 \times 3.33 \approx 1.7$ W. In practice the duty cycle rises slightly above 0.2 to make up for the losses.
 
 More examples, including the textbook design problems, are in the tutorial *DC–DC converter examples*.
 

@@ -182,5 +182,22 @@
   {
     "title": "Modulation index",
     "tex": "M = \\frac{A_r}{A_c}"
+  },
+  {
+    "title": "Step-down chopper, R load",
+    "tex": "V_o = \\delta V_s,\\quad V_{or} = \\sqrt{\\delta}\\,V_s,\\quad R_i = \\frac{R}{\\delta}"
+  },
+  {
+    "title": "Buck design: critical L and minimum C",
+    "tex": "L_c = \\frac{(1 - D_{max})R_{max}}{2f},\\quad C = \\frac{1 - D_{min}}{8Lf^2(\\Delta V_o/V_o)}",
+    "note": "$R_{max} = V_o/I_{o,min}$"
+  },
+  {
+    "title": "Three-phase inverter, 120° mode",
+    "tex": "V_{ph} = \\frac{V_d}{\\sqrt6},\\quad V_L = \\frac{V_d}{\\sqrt2}"
+  },
+  {
+    "title": "Junction temperature",
+    "tex": "T_j = T_a + P_{loss}\\left(R_{j\\text{-}c} + R_{c\\text{-}hs} + R_{hs\\text{-}amb}\\right)"
   }
 ]

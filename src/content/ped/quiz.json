@@ -504,6 +504,102 @@
       ],
       "answer": 1,
       "explain": "The legs switch independently, so the output steps between $\\pm V_d$ and 0."
+    },
+    {
+      "type": "mcq",
+      "topic": "Inverters",
+      "q": "Which inverter output waveform is the cheapest to produce but causes the most losses in AC equipment?",
+      "options": [
+        "Pure sine wave",
+        "Modified sine wave",
+        "Square wave",
+        "Six-step wave"
+      ],
+      "answer": 2,
+      "explain": "A square wave inverter is the simplest and cheapest, but its harmonics heat equipment designed for a sine wave."
+    },
+    {
+      "type": "mcq",
+      "topic": "Inverters",
+      "q": "In the 120° conduction mode of a three-phase bridge inverter, how many switches conduct at any time?",
+      "options": [
+        "One",
+        "Two",
+        "Three",
+        "Six"
+      ],
+      "answer": 1,
+      "explain": "In 120° mode each switch conducts for 120°, so two switches conduct at a time. In 180° mode three do."
+    },
+    {
+      "type": "mcq",
+      "topic": "Inverters",
+      "q": "Why does 180° mode need a dead time between the two switches of a leg?",
+      "options": [
+        "To reduce harmonics",
+        "Because the two switches of a leg swap at the same instant, risking a short circuit of the supply",
+        "To make the output a sine wave",
+        "Because the diodes need time to cool"
+      ],
+      "answer": 1,
+      "explain": "S1 turns off as S4 turns on; if they overlap the DC supply is shorted (shoot-through). 120° mode has a natural 60° gap."
+    },
+    {
+      "type": "mcq",
+      "topic": "Choppers",
+      "q": "A step-down chopper with duty cycle 0.25 feeds a 10 Ω resistor. What effective input resistance does the source see?",
+      "options": [
+        "2.5 Ω",
+        "10 Ω",
+        "20 Ω",
+        "40 Ω"
+      ],
+      "answer": 3,
+      "explain": "R_i = R/δ = 10/0.25 = 40 Ω."
+    },
+    {
+      "type": "mcq",
+      "topic": "Buck converter",
+      "q": "Doubling the switching frequency of a buck converter (all else fixed) changes the critical inductance how?",
+      "options": [
+        "Doubles it",
+        "Halves it",
+        "No change",
+        "Quadruples it"
+      ],
+      "answer": 1,
+      "explain": "L_c = (1 − D)R/(2f), so it is inversely proportional to f."
+    },
+    {
+      "type": "short",
+      "topic": "Buck converter",
+      "q": "A buck converter steps 12 V down to 2.5 V at 50 kHz and must stay in CCM down to 0.1 A. Find the critical inductance in µH.",
+      "answer": 198,
+      "tolerance": 3,
+      "unit": "µH",
+      "explain": "D = 0.208, R_max = 25 Ω, L_c = (1 − 0.208)(25)/(2 × 50 000) = 198 µH."
+    },
+    {
+      "type": "short",
+      "topic": "Thermal",
+      "q": "A MOSFET loses 6 W with R_j-c = 0.83, R_c-hs = 1.1 and R_hs-amb = 10.62 °C/W at 25 °C ambient. Find the junction temperature in °C.",
+      "answer": 100.3,
+      "tolerance": 0.5,
+      "unit": "°C",
+      "explain": "T_j = 25 + 6(0.83 + 1.1 + 10.62) = 25 + 6 × 12.55 = 100.3 °C."
+    },
+    {
+      "type": "mcq",
+      "topic": "Thermal",
+      "q": "The same MOSFET (6 W) has R_j-amb = 62.5 °C/W with no heat sink. What happens?",
+      "options": [
+        "T_j ≈ 100 °C, safe",
+        "T_j ≈ 150 °C, at the limit",
+        "T_j ≈ 400 °C, the device is destroyed",
+        "T_j stays at ambient"
+      ],
+      "answer": 2,
+      "explain": "T_j = 25 + 62.5 × 6 = 400 °C, far above the silicon limit, so a heat sink is essential."
     }
   ]
 }

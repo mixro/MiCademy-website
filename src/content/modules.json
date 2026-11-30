@@ -445,6 +445,12 @@
           "title": "PWM voltage control",
           "summary": "Single, multiple and sinusoidal PWM; bipolar and unipolar",
           "file": "notes/11-pwm.md"
+        },
+        {
+          "id": "12-thermal-management",
+          "title": "Thermal management of power devices",
+          "summary": "Heat paths, thermal resistance circuits, junction temperature with and without a heat sink",
+          "file": "notes/12-thermal-management.md"
         }
       ],
       "quiz": "quiz.json",
