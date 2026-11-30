@@ -150,5 +150,33 @@
   {
     "front": "Bipolar vs unipolar SPWM",
     "back": "Bipolar: both legs switch together, output ±V_d. Unipolar: legs switch independently, output steps to 0, harmonics at twice the carrier frequency."
+  },
+  {
+    "front": "Inverter types by output waveform",
+    "back": "Square wave (cheapest, most harmonics), modified sine or quasi-square (pauses at zero), pure sine (closest to grid, lowest losses, most expensive)."
+  },
+  {
+    "front": "120° vs 180° conduction (three-phase inverter)",
+    "back": "120°: 2 switches on, quasi-square phase voltage, stepped line voltage, no shoot-through risk. 180°: 3 switches on, six-step phase voltage, quasi-square line voltage, needs dead time."
+  },
+  {
+    "front": "Step-down chopper: rms output and input resistance",
+    "back": "V_or = √δ·V_s and R_i = R/δ (resistive load)."
+  },
+  {
+    "front": "Advantages of DC choppers",
+    "back": "High efficiency, fast response, low maintenance, compact, smooth control, cheaper than motor-generator sets."
+  },
+  {
+    "front": "Buck design: critical inductance",
+    "back": "L_c = (1 − D_max)R_max/(2f), with R_max = V_o/I_o,min (I_o,min usually 10% of full load). Higher f gives a smaller L_c."
+  },
+  {
+    "front": "Thermal resistance chain",
+    "back": "T_j = T_a + P(R_j-c + R_c-hs + R_hs-amb). Heat flow acts like current, temperature like voltage, °C/W like ohms."
+  },
+  {
+    "front": "Three ways heat leaves a power device",
+    "back": "Conduction (through solids to the heat sink), convection (to the air, boosted by a fan), radiation."
   }
 ]

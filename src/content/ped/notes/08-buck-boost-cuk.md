@@ -63,6 +63,19 @@ $$\frac{V_c}{E} = \sqrt{2K} = \delta\sqrt{\frac{RT}{2L}}, \qquad \delta_2 = \del
 
 > **Corrections to the lecture slides and class notes.** The slides spell the converter "bust-boost" in one heading. In the class notes' derivation the power balance is written $(I_{max} + I_{min})E/2$, which treats the inductor current as the source current; for the buck-boost the source only conducts for $\delta T$, so the sum is $2\delta E/R(1 - \delta)^2$, not $2\delta^2E/R(1 - \delta)^2$, and the boxed $I_{max}$ should read $\dfrac{\delta E}{R(1 - \delta)^2} + \dfrac{E\delta T}{2L}$. The worked example uses $I_L = I_o/(1 - \delta)$ and is right.
 
+### Worked example (Lecture 7): buck-boost, 20 V, D = 0.6
+
+*$V_{dc} = 20$ V, $D = 0.60$, $L = 10\ \mu$H, $C = 40\ \mu$F, $R_L = 12.5\ \Omega$, $f = 200$ kHz. Find $V_o$ and the maximum and minimum inductor current.*
+
+**Buck-boost** (the circuit in this chapter):
+
+- $V_o = -\dfrac{D}{1 - D}V_s = -\dfrac{0.6}{0.4}(20) = -30$ V (inverted), so $I_o = 30/12.5 = 2.4$ A.
+- $I_L = \dfrac{I_o}{1 - D} = \dfrac{2.4}{0.4} = 6$ A; $\Delta I_L = \dfrac{DV_s}{fL} = \dfrac{0.6 \times 20}{200\,000 \times 10\ \mu\text{H}} = 6$ A.
+- $I_{L,max} = 6 + 3 = 9$ A; $I_{L,min} = 6 - 3 = 3$ A. Since $I_{L,min} > 0$, the converter is in CCM.
+- Output ripple: $\dfrac{\Delta V_o}{V_o} = \dfrac{D}{RCf} = \dfrac{0.6}{12.5 \times 40\ \mu\text{F} \times 200\,000} = 0.6\%$.
+
+> **Correction to the Lecture 7 slide.** The slide is headed "buck-boost", but it uses the **boost** formulas: $V_o = V_s/(1 - D) = 50$ V and $I_L = V_o/[(1 - D)R_L] = 10$ A, giving $I_{L,max} = 13$ A and $I_{L,min} = 7$ A. Those numbers are right for a **boost converter**. The slide's circuit is also a boost: the inductor is in series with the input, and the output is labelled $V_{out} > V_{in}$. For a true buck-boost, the answers are $-30$ V, 9 A and 3 A, as above. The slide also calls these "load current", but they are **inductor** currents. Its "H" and "F" stand for µH and µF.
+
 ## Ćuk converter
 
 The Ćuk converter steps a voltage up or down, like the buck-boost converter, and also inverts it, but with **very low ripple** at both input and output, because both have an inductor in series.

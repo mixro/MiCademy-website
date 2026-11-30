@@ -74,6 +74,30 @@ $$v_{an}(t) = \frac{2V_d}{\pi}\left(\sin\omega t + \sum_{n = 2,4,6,\ldots}\frac{
 
 so the rms fundamental phase voltage is $\dfrac{2V_d}{\sqrt2\pi} = 0.45V_d$ ($= 0.7797V_d/\sqrt3$).
 
+## 180° and 120° conduction modes
+
+A three-phase bridge has **six switches**, each with an anti-parallel diode. It can be driven in two ways, depending on how long each switch conducts.
+
+| | **180° mode** (used above) | **120° mode** |
+|---|---|---|
+| Each switch is on for | 180° | 120° (then off for 240°) |
+| Switches on at any time | **3** | **2** |
+| Phase voltage $v_{AN}$ | **Six-step**, levels $\pm V_d/3$, $\pm 2V_d/3$ | **Quasi-square**: $\pm V_d/2$ for 120°, zero for 60° |
+| Line voltage $v_{AB}$ | **Quasi-square**: $\pm V_d$ for 120°, zero for 60° | **Stepped**, levels $\pm V_d/2$, $\pm V_d$ |
+| rms phase voltage | $\dfrac{\sqrt2}{3}V_d = 0.471V_d$ | $\dfrac{V_d}{\sqrt6} = 0.408V_d$ |
+| rms line voltage | $\sqrt{\dfrac23}\,V_d = 0.816V_d$ | $\dfrac{V_d}{\sqrt2} = 0.707V_d$ |
+| Risk of shorting the DC supply | **Yes**: the two switches of a leg (e.g. S1, S4) swap at the same instant | **No**: each leg has a 60° gap with both switches off |
+
+The waveform shapes simply **swap** between the two modes. In 180° mode the phase voltage is stepped and the line voltage is quasi-square. In 120° mode it is the other way round.
+
+**Why 180° mode needs care.** S1 turns off at the same instant S4 turns on. If S1 has not fully turned off yet, both switches conduct and short-circuit the supply (**shoot-through**). Real drives insert a short **dead time** between the two. In 120° mode the 60° gap does this automatically. The cost is a lower output voltage for the same $V_d$, and one terminal is left floating in each interval, so with an inductive load its voltage depends on the load.
+
+**Where the 120° figures come from.** In each 60° interval one switch in the upper group and one in the lower group conduct. So the load is two phases in series across $V_d$, and the third phase is open. Each conducting phase sees $\pm V_d/2$, giving a quasi-square phase voltage of height $V_d/2$ for 120° of every 180°:
+
+$$V_{ph} = \frac{V_d}{2}\sqrt{\frac{120°}{180°}} = \frac{V_d}{2}\sqrt{\frac23} = \frac{V_d}{\sqrt6} = 0.408V_d, \qquad V_L = \sqrt3\,V_{ph} = \frac{V_d}{\sqrt2} = 0.707V_d$$
+
+> **Note on the Lecture 1-5 slides.** These figures assume a resistive star load. The slides call the 120° line voltage and the 180° phase voltage "three-stepped". Each half cycle has three steps, rising, flat and falling, so this means the same as "six-step" above.
+
 ## Why PWM
 
 The six-step inverter needs only simple control, but its output voltage can only be changed by changing $V_d$, for example with a phase-controlled rectifier in front of it. When the DC source cannot be varied, or the losses of that extra stage cannot be tolerated, the **inverter itself** must vary the output voltage. That is done with **pulse-width modulation**, covered next.
