@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ChartColumn, LayoutGrid, Moon, Search, Sparkles, Sun } from 'lucide-react';
+import InstallBanner from './InstallBanner';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -49,6 +50,7 @@ export default function Layout() {
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
+      <InstallBanner />
       <header className={`nav ${landing ? 'nav-landing' : ''}`}>
         <div className="nav-inner">
           <Link className="brand" to="/" aria-label="MiCademy home">
