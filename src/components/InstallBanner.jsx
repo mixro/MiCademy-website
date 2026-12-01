@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Share, SquarePlus, X } from 'lucide-react';
-import { Logo } from './Layout';
 
 // "Keep MiCademy on your screen" banner. Phones and tablets only, never desktop.
 // Hidden when the site already runs as the installed app, after the app is installed,
@@ -89,7 +88,6 @@ export default function InstallBanner() {
   return (
     <aside className="install-banner" aria-label="Install the MiCademy app">
       <div className="install-row">
-        <Logo size={34} />
         <div className="install-copy">
           <strong>Keep MiCademy on your screen</strong>
           <span>Open your notes in one tap, like an app.</span>
