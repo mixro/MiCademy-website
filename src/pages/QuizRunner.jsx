@@ -35,9 +35,11 @@ export default function QuizRunner() {
 function Run({ m, quiz, mode, restart }) {
   const { recordQuiz, state } = useProgress();
   const [qs] = useState(() => (mode === 'exam' ? shuffle(quiz.questions) : quiz.questions));
-  const [at, setAt] = useState(0);
   const [answers, setAnswers] = useState([]);
-  const [checked, setChecked] = useState(false);
+  const [at, setAt] = useState(0);
+  // Which questions have been checked in practice mode, so going back shows the earlier feedback
+  const [checkedAt, setCheckedAt] = useState([]);
+  const checked = !!checkedAt[at];
   const [finished, setFinished] = useState(null);
   const [ends] = useState(() => (mode === 'exam' ? Date.now() + (quiz.timeLimit || 600) * 1000 : 0));
   const [now, setNow] = useState(Date.now());
@@ -69,8 +71,10 @@ function Run({ m, quiz, mode, restart }) {
   const ok = isRight(q, a);
   const last = at === qs.length - 1;
   const setAnswer = (v) => setAnswers((xs) => { const c = xs.slice(); c[at] = v; return c; });
-  const next = () => { if (last) finish(); else { setAt(at + 1); setChecked(false); } };
-  const primary = () => (mode === 'practice' && !checked ? setChecked(true) : next());
+  const next = () => { if (last) finish(); else setAt(at + 1); };
+  const prev = () => { if (at > 0) setAt(at - 1); };
+  const check = () => setCheckedAt((xs) => { const c = xs.slice(); c[at] = true; return c; });
+  const primary = () => (mode === 'practice' && !checked ? check() : next());
   const empty = a == null || a === '';
 
   return (
@@ -111,7 +115,7 @@ function Run({ m, quiz, mode, restart }) {
           </div>
         )}
         <div className="q-actions">
-          {mode === 'exam' && at > 0 && <button className="btn secondary" onClick={() => setAt(at - 1)}>Back</button>}
+          {at > 0 && <button className="btn secondary" style={{ marginRight: 'auto' }} onClick={prev}><ChevronLeft size={16} strokeWidth={2.4} />Previous</button>}
           <button className="btn" disabled={mode === 'practice' && !checked && empty} onClick={primary}>
             {mode === 'practice' && !checked ? 'Check' : last ? 'See results' : 'Next'}
           </button>
