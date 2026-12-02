@@ -559,6 +559,154 @@
       ],
       "answer": 3,
       "explain": "Output frequency is limited to roughly a third of the input frequency for a usable waveform."
+    },
+    {
+      "type": "mcq",
+      "topic": "Motor starting",
+      "q": "A starter must drive a slip-ring motor for a crane that travels to the far end of a factory and back, with current limiting in steps. Which starter fits?",
+      "options": [
+        "Direct-on-line starter",
+        "Forward and reverse automatic rotor-resistance starter",
+        "Star–delta starter",
+        "Auto-transformer starter"
+      ],
+      "answer": 1,
+      "explain": "Rotor resistance (slip rings) limits the starting current in steps and raises starting torque; forward and reverse contactors give travel both ways. (Test I, 3 May 2018.)"
+    },
+    {
+      "type": "mcq",
+      "topic": "Motor starting",
+      "q": "In a forward/reverse starter, what stops both direction contactors closing at the same time?",
+      "options": [
+        "The NO holding contact across each start button",
+        "The NC auxiliary contact of each contactor in series with the other coil",
+        "The control fuse",
+        "The overload relay"
+      ],
+      "answer": 1,
+      "explain": "That is interlocking. The NO contact across the start button is self-holding, and NO contacts feeding lamps are signalling: the three main functions of auxiliary contacts."
+    },
+    {
+      "type": "mcq",
+      "topic": "Motor starting",
+      "q": "A Dahlander (pole-change) motor runs at high speed when its winding is connected in…",
+      "options": [
+        "Delta, supply on 1U 1V 1W",
+        "Double star, supply on 2U 2V 2W with 1U 1V 1W shorted",
+        "Star, supply on 1U 1V 1W",
+        "Open delta"
+      ],
+      "answer": 1,
+      "explain": "Low speed: delta on 1U 1V 1W (more poles). High speed: double star (YY), supply on 2U 2V 2W with 1U 1V 1W joined, giving half the poles."
+    },
+    {
+      "type": "mcq",
+      "topic": "Motor starting",
+      "q": "A motor is started on 58% of full-load voltage and switched to full voltage after 20 s. Which starter does this describe?",
+      "options": [
+        "Rotor resistance starter",
+        "Primary resistance starter",
+        "Star–delta starter",
+        "Direct-on-line starter"
+      ],
+      "answer": 2,
+      "explain": "58% = 1/√3, the voltage each winding gets in star. (Test II, Q3: a 35 kW reversing star–delta starter.)"
+    },
+    {
+      "type": "mcq",
+      "topic": "Motor starting",
+      "q": "Contactor coils rated 415 V, 50 Hz are used on a 415 V three-phase supply. How is the control circuit fed?",
+      "options": [
+        "Line to neutral",
+        "Line to line, for example L1 to L2",
+        "From a 24 V DC supply",
+        "Through the overload relay only"
+      ],
+      "answer": 1,
+      "explain": "415 V is the line voltage, so the control circuit is connected between two lines and needs no neutral."
+    },
+    {
+      "type": "mcq",
+      "topic": "Motor starting",
+      "q": "A motor is to be started and stopped from two positions. How are the buttons wired?",
+      "options": [
+        "Stops in parallel, starts in series",
+        "Stops in series, starts in parallel",
+        "Stops and starts both in series",
+        "Stops and starts both in parallel"
+      ],
+      "answer": 1,
+      "explain": "Any stop button must break the circuit (series); any start button must make it (parallel, across the holding contact)."
+    },
+    {
+      "type": "mcq",
+      "topic": "Motor starting",
+      "q": "According to the Electric Drives II test solutions, motors above which rating must be supplied through a suitable starter?",
+      "options": [
+        "0.37 kW",
+        "7.5 kW",
+        "55 kW",
+        "150 kW"
+      ],
+      "answer": 0,
+      "explain": "The solutions give 0.37 kW. 7.5 to 55 kW is the usual star–delta range."
+    },
+    {
+      "type": "mcq",
+      "topic": "Motor starting",
+      "q": "Which is a disadvantage of a primary (stator) resistance starter?",
+      "options": [
+        "Current transient at change-over",
+        "Lower power factor at starting",
+        "Power wasted in the resistors, so lower efficiency",
+        "It needs a slip-ring motor"
+      ],
+      "answer": 2,
+      "explain": "Advantages: closed transition (no transient) and higher starting power factor. Disadvantages: losses in the resistors, and more line current than an auto-transformer for the same torque."
+    },
+    {
+      "type": "short",
+      "topic": "Heating",
+      "q": "A motor's temperature rise is 50 °C after 1 h and 60 °C after 2 h. What is its final temperature rise in °C?",
+      "answer": 62.5,
+      "tolerance": 0.02,
+      "unit": "°C",
+      "explain": "$1 + e^{-1/\\tau} = 60/50$, so $e^{-1/\\tau} = 0.2$ and $\\theta_{ss} = 50/0.8 = 62.5$ °C. (Test I, EED 06208.)"
+    },
+    {
+      "type": "short",
+      "topic": "Heating",
+      "q": "A motor starts at 30 °C (ambient) and reads 60 °C after 2 h and 80 °C after 4 h on full load. What is the heating time constant in hours?",
+      "answer": 4.93,
+      "tolerance": 0.02,
+      "unit": "h",
+      "explain": "Rises 30 and 50 °C, so $e^{-2/\\tau} = 2/3$ and $\\tau = 2/\\ln 1.5 = 4.93$ h. The final rise is 90 °C."
+    },
+    {
+      "type": "mcq",
+      "topic": "Rectifier drives",
+      "q": "A three-phase full converter feeds a DC motor armature with 0° ≤ α ≤ 180°. Which quadrants can it work in?",
+      "options": [
+        "Quadrant I only",
+        "Quadrants I and IV (two-quadrant)",
+        "All four quadrants",
+        "Quadrants I and II"
+      ],
+      "answer": 1,
+      "explain": "Voltage reverses for α > 90° but current cannot, so it motors (I) and regenerates with reversed back EMF (IV). Four quadrants need a dual converter."
+    },
+    {
+      "type": "mcq",
+      "topic": "Braking",
+      "q": "In the automatic DC shunt starter of Test 2, how is dynamic braking applied when the stop button is pressed?",
+      "options": [
+        "The field is disconnected",
+        "An NC contact of the main contactor connects a braking resistor across the armature",
+        "The armature supply is reversed",
+        "DC is injected into the field"
+      ],
+      "answer": 1,
+      "explain": "M1 drops out and its NC contact puts RB across the armature. The field stays on, so the back EMF drives a braking current through RB."
     }
   ]
 }
