@@ -347,6 +347,31 @@
           "title": "Test and final exam: solutions and marking scheme",
           "year": "Scanned, 17 pages",
           "file": "test-and-final-exam-solutions.pdf"
+        },
+        {
+          "title": "Tests I and 2, EED 06208 (questions only)",
+          "year": "Tests",
+          "file": "tests-eed06208-1-and-2.pdf"
+        },
+        {
+          "title": "Test I, 3 May 2018, EET 06208 (questions only)",
+          "year": "2017/2018",
+          "file": "test-eet06208-2018-05.pdf"
+        },
+        {
+          "title": "Electric Drives II, Test I, EED 06203 (questions only)",
+          "year": "Tests",
+          "file": "test-eed06203-1.pdf"
+        },
+        {
+          "title": "Test II, OD 011E, EET 06208 (questions only)",
+          "year": "Tests",
+          "file": "test-eet06208-2.pdf"
+        },
+        {
+          "title": "All five tests with solutions and marking schemes",
+          "year": "Scanned, 20 pages",
+          "file": "tests-with-marking-schemes.pdf"
         }
       ],
       "tutorials": [
@@ -367,6 +392,36 @@
           "title": "Test and final exam solutions",
           "summary": "Marking schemes, worked in full",
           "file": "tutorials/test-and-exam.md"
+        },
+        {
+          "id": "test-eed06208-1",
+          "title": "Test I · Heating (EED 06208)",
+          "summary": "Final temperature rise on a 6 min on, 10 min off cycle; time constant and 3/4-rise time",
+          "file": "tutorials/test-eed06208-1.md"
+        },
+        {
+          "id": "test-eed06208-2",
+          "title": "Test 2 · Two-speed and DC starters (EED 06208)",
+          "summary": "Dahlander reversing starter for a paper cutter; automatic DC starter with dynamic braking; marking scheme",
+          "file": "tutorials/test-eed06208-2.md"
+        },
+        {
+          "id": "test-eet06208-2018",
+          "title": "Test I · 3 May 2018 (EET 06208)",
+          "summary": "Reversing rotor-resistance starter for a crane, responsible devices, auxiliary contacts; marking scheme",
+          "file": "tutorials/test-eet06208-2018.md"
+        },
+        {
+          "id": "test-eed06203-1",
+          "title": "Electric Drives II · Test I (EED 06203)",
+          "summary": "Starter functions, star–delta limits, primary resistance, braking; four-step hoist starter",
+          "file": "tutorials/test-eed06203-1.md"
+        },
+        {
+          "id": "test-eet06208-2",
+          "title": "Test II · OD 011E (EET 06208)",
+          "summary": "Two-speed reversing starter, three-phase converter DC drive, reversing star–delta starter; marking scheme",
+          "file": "tutorials/test-eet06208-2.md"
         }
       ]
     },

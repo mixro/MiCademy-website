@@ -517,6 +517,16 @@ a.row:hover { background: color-mix(in srgb, var(--bg-sunken) 55%, transparent);
 .fig .d-t.s { font-size: 13px; } .fig .d-t.b { font-weight: 600; } .fig .d-t.m { fill: var(--ink-3); }
 .fig text.a { fill: var(--link); } .fig text.b { } .fig text.c { fill: var(--green); } .fig text.r { fill: var(--red); }
 .fig text.d-t.s.b { fill: #d97706; font-weight: 500; }
+/* circuit diagrams (starter main and control circuits) */
+.fig .d-el { fill: var(--bg-elev); stroke: var(--ink-2); stroke-width: 1.6; }
+.fig .lamp { fill: var(--bg-elev); stroke-width: 2.2; stroke: var(--ink-2); }
+.fig .lamp.g { stroke: var(--green); fill: color-mix(in srgb, var(--green) 14%, var(--bg-elev)); }
+.fig .lamp.r { stroke: var(--red); fill: color-mix(in srgb, var(--red) 14%, var(--bg-elev)); }
+.fig .lamp.a { stroke: #f59e0b; fill: color-mix(in srgb, #f59e0b 18%, var(--bg-elev)); }
+.fig .lamp.b { stroke: var(--link); fill: color-mix(in srgb, var(--link) 14%, var(--bg-elev)); }
+.fig .lamp.w { stroke: var(--ink-3); }
+.fig .d-t.b2 { font-weight: 600; }
+.fig .d-mech { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }
 .fig .d-box { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
 .fig .d-box.a { fill: color-mix(in srgb, var(--link) 12%, var(--bg-elev)); stroke: color-mix(in srgb, var(--link) 45%, transparent); }
 .fig .d-box.b { fill: color-mix(in srgb, #f59e0b 16%, var(--bg-elev)); stroke: color-mix(in srgb, #f59e0b 55%, transparent); }
