@@ -14,6 +14,22 @@ $$\begin{aligned}X(z) &= \mathcal{Z}\{x(k)\} \\ &= \sum_{k=0}^{\infty}x(k)z^{-k}
 - The coefficient of $z^{-k}$ is the value of the signal at sample $k$. So $z^{-1}$ means "one sample later", a **unit delay**.
 - $z$ is linked to the Laplace variable by $z = e^{sT}$.
 
+**Where the definition comes from.** A sampled signal can be written as an impulse train, one impulse of weight $u_k$ at each instant $kT$:
+
+$$\begin{aligned}u^*(t) &= u_0\delta(t) + u_1\delta(t - T) \\ &\quad + u_2\delta(t - 2T) + \cdots \\ &= \sum_{k=0}^{\infty}u_k\delta(t - kT)\end{aligned}$$
+
+Its Laplace transform is
+
+$$\begin{aligned}U^*(s) &= u_0 + u_1e^{-sT} + u_2e^{-2sT} + \cdots \\ &= \sum_{k=0}^{\infty}u_k\left(e^{-sT}\right)^k\end{aligned}$$
+
+Substituting $z = e^{sT}$ gives $U(z) = \sum_{k=0}^{\infty}u_kz^{-k}$. So the z-transform is the Laplace transform of the sampled signal, written in the shorter variable $z$. It turns LTI difference equations into algebraic equations, and convolution into multiplication, just as the Laplace transform does for continuous-time problems.
+
+**Example: the sampled exponential, from the definition.** For $f(t) = e^{-at}$, $t \ge 0$:
+
+$$\begin{aligned}F(z) &= \sum_{k=0}^{\infty}e^{-akT}z^{-k} = \sum_{k=0}^{\infty}\left(ze^{aT}\right)^{-k} \\ &= \frac{1}{1 - (ze^{aT})^{-1}} = \frac{z}{z - e^{-aT}}\end{aligned}$$
+
+by the geometric series, for $|z| > e^{-aT}$.
+
 **Region of convergence (ROC).** The series is infinite, so $X(z)$ exists only for those $z$ where it converges. That set of $z$ is the ROC.
 
 **One-sided and two-sided.**
@@ -76,6 +92,15 @@ The same pairs in terms of the sequence index $k$:
 | 1 | $\dfrac{z}{z - 1}$ | $k$ | $\dfrac{z}{(z - 1)^2}$ |
 | $a^k$ | $\dfrac{z}{z - a}$ | $ka^k$ | $\dfrac{az}{(z - a)^2}$ |
 | $\sin ak$ | $\dfrac{z\sin a}{z^2 - 2z\cos a + 1}$ | $\cos ak$ | $\dfrac{z(z - \cos a)}{z^2 - 2z\cos a + 1}$ |
+| $k^2$ | $\dfrac{z(z + 1)}{(z - 1)^3}$ | $u(k) - u(k - k_0)$ | $\dfrac{1 + z + \cdots + z^{k_0 - 1}}{z^{k_0 - 1}}$ |
+
+**Damped sinusoids.** These are the pairs that complex poles produce (Chapter 4):
+
+| Sequence | z-transform | ROC |
+|---|---|---|
+| $a^k\cos k\theta$ | $\dfrac{z(z - a\cos\theta)}{z^2 - 2az\cos\theta + a^2}$ | $\lvert z\rvert > a$ |
+| $a^k\sin k\theta$ | $\dfrac{az\sin\theta}{z^2 - 2az\cos\theta + a^2}$ | $\lvert z\rvert > a$ |
+| $k\cos k\theta$ | $\dfrac{z(z^2\cos\theta - 2z + \cos\theta)}{(z^2 - 2z\cos\theta + 1)^2}$ | $\lvert z\rvert > 1$ |
 
 ## Properties
 
@@ -86,11 +111,44 @@ The same pairs in terms of the sequence index $k$:
 | Shift left (advance) | $e(k + n)$ | $z^n\left[E(z) - \sum_{k=0}^{n-1}e(k)z^{-k}\right]$ |
 | Multiplication by $a^k$ | $a^ke(k)$ | $E(a^{-1}z) = E(z/a)$ |
 | Complex translation | $e^{-ak}e(k)$ | $E(ze^{a})$ |
+| Shift right, with an initial condition | $e(k - 1)$ | $z^{-1}E(z) + e(-1)$ |
+| Multiplication by $k$ (complex differentiation) | $k^me(k)$ | $\left(-z\dfrac{d}{dz}\right)^mE(z)$ |
+| Summation | $\sum_{l=0}^{k}e(l)$ | $\dfrac{z}{z - 1}E(z)$ |
 | Convolution | $\sum_{j}e_1(j)e_2(k - j)$ | $E_1(z)E_2(z)$ |
 | Initial value | $e(0)$ | $\lim_{z\to\infty}E(z)$ |
 | Final value | $e(\infty)$ | $\lim_{z\to1}(z - 1)E(z)$ |
 
 The final-value theorem holds only if the final value exists, i.e. all poles of $(z - 1)E(z)$ are inside the unit circle.
+
+**Worked examples of the properties** (Lecture Notes 1).
+
+*Example 1, linearity.* $f(k) = 2\times1(k) + 4\delta(k)$, $k = 0, 1, 2, \ldots$
+
+$$\begin{aligned}F(z) &= 2\mathcal{Z}\{1(k)\} + 4\mathcal{Z}\{\delta(k)\} \\ &= \frac{2z}{z - 1} + 4 = \frac{6z - 4}{z - 1}\end{aligned}$$
+
+*Example 2, time delay.* $f(k) = 4$ for $k = 2, 3, \ldots$ and 0 otherwise. This is a step of height 4 delayed by two sampling periods, $4\times1(k - 2)$, and $\mathcal{Z}\{f(k - n)\} = z^{-n}F(z)$, so
+
+$$F(z) = 4z^{-2}\frac{z}{z - 1} = \frac{4}{z(z - 1)}$$
+
+*Example 3, time advance.* $\{f(k)\} = \{4, 8, 16, \ldots\}$. Write $f(k) = 2^{k + 2} = g(k + 2)$ with $g(k) = 2^k$, $G(z) = z/(z - 2)$. The advance property
+
+$$\begin{aligned}\mathcal{Z}\{f(k + n)\} &= z^nF(z) - z^nf(0) \\ &\quad - z^{n-1}f(1) \\ &\quad - \cdots - zf(n - 1)\end{aligned}$$
+
+with $n = 2$, $g(0) = 1$ and $g(1) = 2$ gives
+
+$$\begin{aligned}F(z) &= z^2G(z) - z^2g(0) - zg(1) \\ &= \frac{z^3}{z - 2} - z^2 - 2z = \frac{4z}{z - 2}\end{aligned}$$
+
+It checks: $2^{k + 2} = 4\cdot2^k$, and $\mathcal{Z}\{4\cdot2^k\} = 4z/(z - 2)$.
+
+*Example 4, multiplication by an exponential.* The slides write the property as $\mathcal{Z}\{a^{-k}f(k)\} = F(az)$, which is the table row above with $a$ replaced by $1/a$. For $f(k) = e^{-\alpha kT} = (e^{-\alpha T})^k\cdot1(k)$, scale $z/(z - 1)$:
+
+$$F(z) = \frac{ze^{\alpha T}}{ze^{\alpha T} - 1} = \frac{z}{z - e^{-\alpha T}}$$
+
+*Example 5, complex differentiation.* For $f(k) = k$, take $m = 1$ and $F(z) = z/(z - 1)$:
+
+$$\begin{aligned}\mathcal{Z}\{k\} &= -z\frac{d}{dz}\left(\frac{z}{z - 1}\right) \\ &= -z\cdot\frac{-1}{(z - 1)^2} = \frac{z}{(z - 1)^2}\end{aligned}$$
+
+Applying it once more gives the $k^2$ row of the table.
 
 **Shifting, by example.** With $e(k) = 2, 1.6, 1.3, 1.1, 1.0, \ldots$:
 
@@ -147,5 +205,7 @@ There is one pole, at $z = 0.5$. It is inside the unit circle, so the system is 
 
 > **Corrections to the notes and slides.**
 > - The unit-step series converges for $|z^{-1}| < 1$, i.e. $|z| > 1$. The slides and notes print "$|z^{-1}| > 1$", but their own sentence ("z must lie outside the unit circle") gives the right region.
+> - Two rows of the Lecture Notes 1 table are wrong. It gives $k^2 \to z(z - 1)/(z - 1)^3$; the numerator is $z(z + 1)$. It gives the denominator of $k\cos k\theta$ as $z^2 - 2z\cos\theta + 1$; it is squared. Both were checked numerically against the series, and the tables above use the correct forms.
+> - Lecture Notes 1 repeats the slip: its sampled unit step is printed with "$|z| < 1$". The series converges only for $|z| > 1$.
 > - For the geometric sequence the notes write "$x(k) = 0$ for $n = 0, 1, 2$". It is zero for $k < 0$ and $a^k$ for $k \ge 0$.
 > - In the impulse example the notes write $\mathcal{Z}\{\delta(k)\}$ as "$\delta(z)$" and divide by it. $\mathcal{Z}\{\delta(k)\} = 1$, so $X(z) = 1 + 3z^{-1} - z^{-2}$ directly.

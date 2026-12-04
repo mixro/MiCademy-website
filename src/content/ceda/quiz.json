@@ -741,6 +741,134 @@
       "answer": 2,
       "tolerance": 0,
       "explain": "It factors as $(z + 0.2)(z^2 - 2.4z + 1.69)$; the pair $1.2 \\pm j0.5$ has $|z| = 1.3$."
+    },
+    {
+      "type": "mcq",
+      "topic": "Digital control",
+      "q": "A tank with time constant $\\tau$ and valve resistance $R$ is driven by an inflow held constant over each period $T$. Its exact discrete-time model is",
+      "options": [
+        "$h(k + 1) = e^{-T/\\tau}h(k) + R(1 - e^{-T/\\tau})q_i(k)$",
+        "$h(k + 1) = h(k) + \\dfrac{T}{\\tau}q_i(k)$",
+        "$h(k + 1) = e^{T/\\tau}h(k) + Rq_i(k)$",
+        "$h(k + 1) = (1 - e^{-T/\\tau})h(k) + Re^{-T/\\tau}q_i(k)$"
+      ],
+      "answer": 0,
+      "explain": "Solve $dh/dt + h/\\tau = q_i/C$ over one period with $q_i$ constant; $\\tau/C = R$. The model is exact at the sampling instants."
+    },
+    {
+      "type": "mcq",
+      "topic": "Digital control",
+      "q": "$y(k + 4) + \\sin(0.4k)\\,y(k + 1) + 0.3y(k) = 0$ is",
+      "options": [
+        "Fourth order, linear time-varying, homogeneous",
+        "Fourth order, LTI, nonhomogeneous",
+        "Third order, nonlinear, homogeneous",
+        "First order, linear time-varying, nonhomogeneous"
+      ],
+      "answer": 0,
+      "explain": "Order = highest minus lowest time argument = 4. The coefficient $\\sin(0.4k)$ varies with $k$, and there is no forcing term."
+    },
+    {
+      "type": "mcq",
+      "topic": "z-transform",
+      "q": "The z-transform of $f(k) = 4$ for $k \\ge 2$ (and 0 otherwise) is",
+      "options": [
+        "$\\dfrac{4}{z(z - 1)}$",
+        "$\\dfrac{4z}{z - 1}$",
+        "$\\dfrac{4z^2}{z - 1}$",
+        "$\\dfrac{4}{z - 1}$"
+      ],
+      "answer": 0,
+      "explain": "A step of 4 delayed two samples: $4z^{-2}\\cdot\\dfrac{z}{z - 1} = \\dfrac{4}{z(z - 1)}$."
+    },
+    {
+      "type": "mcq",
+      "topic": "z-transform",
+      "q": "$\\mathcal{Z}\\{k^2\\}$ equals",
+      "options": [
+        "$\\dfrac{z(z + 1)}{(z - 1)^3}$",
+        "$\\dfrac{z(z - 1)}{(z - 1)^3}$",
+        "$\\dfrac{z}{(z - 1)^3}$",
+        "$\\dfrac{z^2}{(z - 1)^2}$"
+      ],
+      "answer": 0,
+      "explain": "Apply $-z\\,d/dz$ to $z/(z - 1)^2$. The $z(z - 1)$ numerator printed in the Lecture Notes 1 table is a typo."
+    },
+    {
+      "type": "short",
+      "topic": "Inverse z-transform",
+      "q": "$F(z) = \\dfrac{z + 1}{z^2 + 0.3z + 0.02}$. What is the coefficient of $\\delta(k)$ in $f(k)$?",
+      "answer": 50,
+      "tolerance": 0,
+      "explain": "$F(z)/z$ has a pole at 0 with residue $F(0) = 1/0.02 = 50$, so $f(k) = 50\\delta(k) - 90(-0.1)^k + 40(-0.2)^k$."
+    },
+    {
+      "type": "mcq",
+      "topic": "Inverse z-transform",
+      "q": "The residue at a complex pole is $B = -3 - j$. The phase $\\varphi$ of the damped cosine is",
+      "options": [
+        "$-161.57°$",
+        "$18.43°$",
+        "$-18.43°$",
+        "$161.57°$"
+      ],
+      "answer": 0,
+      "explain": "$B$ is in the third quadrant: $\\mathrm{atan2}(-1, -3) = -161.57°$. $\\tan^{-1}(1/3) = 18.43°$ is the wrong quadrant."
+    },
+    {
+      "type": "mcq",
+      "topic": "Inverse z-transform",
+      "q": "A conjugate pair of poles $ae^{\\pm j\\theta}$ with residue $A = |A|e^{j\\varphi}$ at the upper pole contributes",
+      "options": [
+        "$2|A|a^k\\cos(k\\theta + \\varphi)$",
+        "$|A|a^k\\cos(k\\theta + \\varphi)$",
+        "$2|A|a^k\\sin(k\\theta)$",
+        "$|A|^2a^k\\cos k\\theta$"
+      ],
+      "answer": 0,
+      "explain": "$Az^k + A^*(z^*)^k = 2\\mathrm{Re}\\{Az^k\\}$. Dropping the 2 is the most common slip."
+    },
+    {
+      "type": "short",
+      "topic": "Inverse z-transform",
+      "q": "$F(z) = \\dfrac{z}{(z - 1)(z - 0.5)^2}$. Find $f(4)$.",
+      "answer": 2.75,
+      "tolerance": 0.01,
+      "explain": "$f(k) = 4 - 4(k + 1)(0.5)^k$, so $f(4) = 4 - 20/16 = 2.75$. Long division: 0, 0, 1, 2, 2.75, …"
+    },
+    {
+      "type": "mcq",
+      "topic": "Inverse z-transform",
+      "q": "$F(z) = \\dfrac{1}{z^2(z - 0.5)}$ inverts to",
+      "options": [
+        "$(0.5)^{k-3}$ for $k \\ge 3$, 0 before",
+        "$(0.5)^k$ for $k \\ge 0$",
+        "$(0.5)^{k-2}$ for $k \\ge 2$",
+        "$8(0.5)^k$ for $k \\ge 0$"
+      ],
+      "answer": 0,
+      "explain": "$F(z) = z^{-3}\\cdot\\dfrac{z}{z - 0.5}$: $(0.5)^k$ delayed by three samples."
+    },
+    {
+      "type": "short",
+      "topic": "Steady-state error",
+      "q": "Find the final value of $f(k)$ for $F(z) = \\dfrac{z}{z^2 - 1.2z + 0.2}$.",
+      "answer": 1.25,
+      "tolerance": 0.01,
+      "explain": "Poles at 1 and 0.2, so the limit exists: $\\lim_{z\\to1} z/(z - 0.2) = 1.25$."
+    },
+    {
+      "type": "mcq",
+      "topic": "z-transform",
+      "q": "For $F(z) = \\dfrac{z}{z^2 + 0.3z + 2}$, the final value theorem gives 0. The true final value is",
+      "options": [
+        "It does not exist: the poles have $|z| = \\sqrt2 > 1$",
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 0,
+      "explain": "Check first that every pole of $(z - 1)F(z)$ is inside the unit circle. Here $f(k)$ is a growing oscillation."
     }
   ]
 }

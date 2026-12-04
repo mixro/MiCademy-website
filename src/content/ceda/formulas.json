@@ -210,5 +210,40 @@
     "title": "Controllability matrix",
     "tex": "M_c = [\\Gamma\\;\\; \\Phi\\Gamma\\;\\; \\cdots\\;\\; \\Phi^{n-1}\\Gamma]",
     "note": "Rank $n$ means controllable."
+  },
+  {
+    "title": "Tank (first-order plant) discretised",
+    "tex": "\\begin{aligned}h(k + 1) &= e^{-T/\\tau}h(k) \\\\ &\\quad + R\\left(1 - e^{-T/\\tau}\\right)q_i(k)\\end{aligned}",
+    "note": "Exact at the sampling instants for a piecewise-constant input; $\\tau = RC$."
+  },
+  {
+    "title": "Residue at a simple pole",
+    "tex": "A_i = (z - z_i)\\frac{F(z)}{z}\\bigg|_{z = z_i}",
+    "note": "Then $A_iz/(z - z_i) \\leftrightarrow A_iz_i^k$."
+  },
+  {
+    "title": "Conjugate pair",
+    "tex": "\\begin{aligned}A_iz_i^k + A_i^*(z_i^*)^k &= 2|A_i|a^k\\cos(k\\theta + \\varphi)\\end{aligned}",
+    "note": "$z_i = ae^{j\\theta}$, $A_i = |A_i|e^{j\\varphi}$; get $\\varphi$ with atan2."
+  },
+  {
+    "title": "Damped sinusoids",
+    "tex": "\\begin{gathered}a^k\\cos k\\theta \\leftrightarrow \\frac{z(z - a\\cos\\theta)}{z^2 - 2az\\cos\\theta + a^2} \\\\ a^k\\sin k\\theta \\leftrightarrow \\frac{az\\sin\\theta}{z^2 - 2az\\cos\\theta + a^2}\\end{gathered}",
+    "note": "ROC $|z| > a$."
+  },
+  {
+    "title": "Repeated-pole coefficients",
+    "tex": "\\begin{aligned}A_{1i} &= \\frac{1}{(i - 1)!}\\frac{d^{\\,i-1}}{dz^{\\,i-1}} \\\\ &\\qquad \\left[(z - z_1)^r\\frac{F(z)}{z}\\right]_{z\\to z_1}\\end{aligned}",
+    "note": "Differentiate first, then substitute."
+  },
+  {
+    "title": "Repeated pole pair",
+    "tex": "\\begin{gathered}\\frac{z}{(z - a)^m} \\leftrightarrow \\\\ \\frac{k(k - 1)\\cdots(k - m + 2)}{(m - 1)!}a^{k-m+1}\\end{gathered}",
+    "note": "$m = 2$: $z/(z - a)^2 \\leftrightarrow ka^{k-1}$."
+  },
+  {
+    "title": "Initial values",
+    "tex": "\\begin{gathered}f(0) = \\lim_{z\\to\\infty}F(z) \\\\ f(1) = \\lim_{z\\to\\infty}z\\left[F(z) - f(0)\\right]\\end{gathered}",
+    "note": "No stability condition needed."
   }
 ]
