@@ -132,3 +132,71 @@ The characteristic equation is $z^2 + (Kb_1 - 1 - E)z + (E + Kb_0) = 0$, with $E
 
 The analog loop is stable for any $K$. The slower sampling alone destroys stability.
 :::
+
+## P13 Two simple real poles
+Find $f(k)$ for $k \ge 0$ when $F(z) = \dfrac{z}{(z - 1)(z - 0.5)}$, then check $f(0)$ to $f(3)$ by long division. *(Lecture Notes 1.)*
+
+::: answer
+$\dfrac{F(z)}{z} = \dfrac{1}{(z - 1)(z - 0.5)}$. Cover-up gives $A = \dfrac{1}{0.5} = 2$ at $z = 1$ and $B = \dfrac{1}{-0.5} = -2$ at $z = 0.5$. So
+
+$$\begin{gathered}F(z) = \frac{2z}{z - 1} - \frac{2z}{z - 0.5} \\ \Rightarrow f(k) = 2 - 2(0.5)^k\end{gathered}$$
+
+$f(0)$ to $f(3)$: 0, 1, 1.5, 1.75, the same as long division of $z^{-1}/(1 - 1.5z^{-1} + 0.5z^{-2})$. It rises to the final value 2.
+:::
+
+## P14 A complex pair by both routes
+Find $f(k)$ for $F(z) = \dfrac{z^2}{z^2 - z + 0.5}$, by the residue route and by the real-arithmetic route.
+
+::: answer
+The poles are $0.5 \pm j0.5 = 0.7071e^{\pm j\pi/4}$.
+
+**Residue route.** At $z_1 = 0.5 + j0.5$: $A = \dfrac{z_1}{z_1 - z_1^*} = \dfrac{0.5 + j0.5}{j1} = 0.5 - j0.5 = 0.7071\angle-\pi/4$. So
+
+$$\begin{aligned}f(k) &= 2(0.7071)(0.7071)^k\cos\left(\frac{\pi k}{4} - \frac{\pi}{4}\right) \\ &= \sqrt2\,(0.7071)^k\cos\left(\frac{\pi k}{4} - \frac{\pi}{4}\right)\end{aligned}$$
+
+**Real route.** $\dfrac{F(z)}{z} = \dfrac{Dz + E}{z^2 - z + 0.5}$ with $D = 1$, $E = 0$. With $a\cos\theta = a\sin\theta = 0.5$, the sine coefficient is $\dfrac{E + Da\cos\theta}{a\sin\theta} = 1$:
+
+$$f(k) = (0.7071)^k\left[\cos\frac{\pi k}{4} + \sin\frac{\pi k}{4}\right]$$
+
+The two forms are equal, and $f(0)$ to $f(3)$ are 1, 1, 0.5, 0 by either form and by long division.
+:::
+
+## P15 A real pole and a pair on the imaginary axis
+Find $f(k)$ for $F(z) = \dfrac{z^2}{(z - 0.5)(z^2 + 0.25)}$.
+
+::: answer
+Poles: $0.5$, and $\pm j0.5$ ($a = 0.5$, $\theta = \pi/2$).
+
+- At $z = 0.5$: $A = \dfrac{0.5}{0.25 + 0.25} = 1$.
+- At $z_2 = j0.5$: $B = \dfrac{j0.5}{(j0.5 - 0.5)(j1)} = \dfrac{0.5}{-0.5 + j0.5} = -0.5 - j0.5$, so $2|B| = \sqrt2$ and $\angle B = -3\pi/4$ (third quadrant).
+
+$$\begin{aligned}f(k) &= (0.5)^k \\ &\quad + \sqrt2\,(0.5)^k\cos\left(\frac{\pi k}{2} - \frac{3\pi}{4}\right)\end{aligned}$$
+
+or, expanding the cosine, $f(k) = (0.5)^k\left[1 + \sin\dfrac{\pi k}{2} - \cos\dfrac{\pi k}{2}\right]$.
+
+$f(0)$ to $f(3)$: 0, 1, 0.5, 0, matching long division of $z^{-1}/(1 - 0.5z^{-1} + 0.25z^{-2} - 0.125z^{-3})$.
+:::
+
+## P16 Final value, if it exists
+Find the final value of $f(k)$, if it exists, for (a) $F(z) = \dfrac{z}{z^2 - 1.2z + 0.2}$ and (b) $F(z) = \dfrac{z}{z^2 + 0.3z + 2}$.
+
+::: answer
+**(a)** $z^2 - 1.2z + 0.2 = (z - 1)(z - 0.2)$. $(z - 1)F(z) = z/(z - 0.2)$ has its pole inside the unit circle, so the limit exists:
+
+$$f(\infty) = \lim_{z\to1}\frac{z}{z - 0.2} = \frac{1}{0.8} = 1.25$$
+
+**(b)** The poles are $-0.15 \pm j1.406$, with $|z| = \sqrt2 > 1$. $f(k)$ is a growing oscillation and has **no** final value. The formula would give $\lim_{z\to1}(z - 1)F(z) = 0$, which is wrong: always check the poles first.
+:::
+
+## P17 Discretise a tank
+A tank has $R = 2$ and $\tau = RC = 2$ s, and its inflow perturbation is held constant over each period $T = 1$ s. Find its discrete-time model, and the level for a constant inflow perturbation $q_i = 0.5$ from $h(0) = 0$.
+
+::: answer
+$h(k + 1) = e^{-T/\tau}h(k) + R(1 - e^{-T/\tau})q_i(k)$ with $e^{-0.5} = 0.6065$:
+
+$$h(k + 1) = 0.6065h(k) + 0.7869q_i(k)$$
+
+With $q_i = 0.5$: $h(k + 1) = 0.6065h(k) + 0.3935$, so $h$ = 0, 0.3935, 0.6321, 0.7769, … $= 1 - e^{-0.5k}$.
+
+**Final value:** setting $h(k + 1) = h(k) = h_\infty$ gives $h_\infty = 0.3935/(1 - 0.6065) = 1 = Rq_i$, the analog steady state, as it must be.
+:::

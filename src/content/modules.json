@@ -161,7 +161,7 @@
         {
           "id": "01-digital-control-systems",
           "title": "Digital control systems",
-          "summary": "Structure, ADC/DAC, advantages, difference equations",
+          "summary": "Structure, advantages, a tank discretised, difference equations",
           "file": "notes/01-digital-control-systems.md"
         },
         {
@@ -179,7 +179,7 @@
         {
           "id": "04-inverse-z-transform",
           "title": "The inverse z-transform",
-          "summary": "Power series, partial fractions, residues, ROC",
+          "summary": "Long division, partial fractions (real, complex, repeated), initial and final values",
           "file": "notes/04-inverse-z-transform.md"
         },
         {
@@ -239,7 +239,7 @@
         {
           "id": "practice-problems",
           "title": "Practice problems",
-          "summary": "Twelve checked problems across the whole module",
+          "summary": "Seventeen checked problems across the whole module",
           "file": "tutorials/practice-problems.md"
         },
         {

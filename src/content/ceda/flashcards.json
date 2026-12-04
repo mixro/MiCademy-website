@@ -206,5 +206,37 @@
   {
     "front": "Causal discrete system",
     "back": "Output depends only on present and past inputs: h(k) = 0 for k < 0, and G(z) is proper."
+  },
+  {
+    "front": "Discretising an analog plant",
+    "back": "With the input held constant over each period, solve the ODE from kT to (k+1)T. The result is an exact difference equation, e.g. h(k+1) = e^(−T/τ)h(k) + R(1 − e^(−T/τ))q(k)."
+  },
+  {
+    "front": "Order of a difference equation",
+    "back": "Highest time argument minus lowest. LTI if the coefficients are constant; homogeneous if there is no forcing term u(k)."
+  },
+  {
+    "front": "Residue at a simple pole zᵢ",
+    "back": "Aᵢ = (z − zᵢ)F(z)/z evaluated at z = zᵢ; the term Aᵢz/(z − zᵢ) inverts to Aᵢzᵢᵏ."
+  },
+  {
+    "front": "Conjugate pair → time function",
+    "back": "2|A|aᵏcos(kθ + φ), with a = |zᵢ|, θ = ∠zᵢ, φ = ∠A (use atan2). Compute only one residue."
+  },
+  {
+    "front": "Repeated pole: z/(z − a)²",
+    "back": "k·aᵏ⁻¹. Each extra power of (z − a) adds a factor of k."
+  },
+  {
+    "front": "Why an impulse appears in f(k)",
+    "back": "If F(0) ≠ 0, F(z)/z has a pole at z = 0; its residue F(0) gives F(0)δ(k)."
+  },
+  {
+    "front": "When can the final value theorem be used?",
+    "back": "Only if every pole of (z − 1)F(z) is inside the unit circle. Otherwise (2ᵏ, (−1)ᵏ) it gives a misleading 0."
+  },
+  {
+    "front": "Initial value theorem",
+    "back": "f(0) = lim F(z) as z → ∞, and f(1) = lim z[F(z) − f(0)]. No stability condition needed."
   }
 ]
