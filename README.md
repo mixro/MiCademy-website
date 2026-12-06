@@ -135,7 +135,7 @@ Put PDFs in `public/papers/<module id>/` (for example `public/papers/ed/`) and l
 
 ```
 index.html                    page shell
-vite.config.js                Vite config (relative base path for GitHub Pages)
+vite.config.js                Vite config (base "/", or BASE_PATH for GitHub Pages)
 src/main.jsx                  app entry and routes
 src/styles.css                design system: colours, type, components, dark mode
 src/components/               layout (nav bar, tab bar, footer) and small UI pieces
@@ -150,4 +150,4 @@ public/                       app icons, screenshots (images/), past papers
 
 ## Deploying to Netlify
 
-`netlify.toml` sets the build command (`npm run build`) and the publish folder (`dist`). Vite uses `base: './'` (relative asset paths), so the same build works on Netlify at `/` and on GitHub Pages under `/<repo>/` with no extra settings. In the Netlify UI, leave **Build command** and **Publish directory** empty (or set them to `npm run build` and `dist`); the toml file applies on every deploy.
+`netlify.toml` sets the build command (`npm run build`) and the publish folder (`dist`). The app uses clean URLs (`/m/ed/notes/01-introduction`), and the build writes a static HTML page for every route plus `sitemap.xml` and `404.html` (see `scripts/seo.mjs`), so no rewrite rules are needed. Vite's base is `/` for Netlify; the GitHub Pages workflow builds with `BASE_PATH=/<repo>/`. Old `/#/…` links are redirected to the clean URL when the app loads. In the Netlify UI, leave **Build command** and **Publish directory** empty (or set them to `npm run build` and `dist`); the toml file applies on every deploy.

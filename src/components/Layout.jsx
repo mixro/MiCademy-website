@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { ChartColumn, LayoutGrid, Moon, Search, Sparkles, Sun } from 'lucide-react';
 import InstallBanner from './InstallBanner';
+import { modules } from '../lib/content';
+import { pageMeta } from '../lib/meta';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -44,6 +46,12 @@ export default function Layout() {
   const navigate = useNavigate();
   const [dark, toggleTheme] = useTheme();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  // Keep the tab title and description in step with the page (the build writes the same values into each HTML file).
+  useEffect(() => {
+    const meta = pageMeta(modules, pathname);
+    document.title = meta.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', meta.description);
+  }, [pathname]);
   const inModules = pathname.startsWith('/modules') || pathname.startsWith('/m/');
   const landing = pathname === '/';
 

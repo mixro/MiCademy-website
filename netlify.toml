@@ -6,8 +6,5 @@
 [build.environment]
   NODE_VERSION = "20"
 
-# The app uses hash routes (#/m/...), so this is only a safety net for deep links.
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Every page is a real HTML file in dist (written by scripts/seo.mjs), so no SPA rewrite is
+# needed. Unknown URLs get dist/404.html with a real 404 status, which Netlify serves by default.

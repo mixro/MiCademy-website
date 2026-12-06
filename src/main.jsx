@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import 'katex/dist/katex.min.css';
 import './styles.css';
 import { ProgressProvider } from './lib/progress';
@@ -15,11 +15,19 @@ import Search from './pages/Search';
 import Dashboard from './pages/Dashboard';
 import NotFound from './pages/NotFound';
 
-// HashRouter (#/m/ed/notes/…) works on GitHub Pages without any server rewrites.
+// Clean URLs (/m/ed/notes/…) so Google can index every page. The build writes a static
+// HTML file for each route (scripts/seo.mjs), so hosts need no rewrites.
+const BASE = import.meta.env.BASE_URL; // "/" on Netlify, "/<repo>/" on GitHub Pages
+
+// Old links used hash routes (/#/m/ed/notes/…): move them to the clean URL.
+if (window.location.hash.startsWith('#/')) {
+  window.history.replaceState(null, '', BASE.replace(/\/$/, '') + window.location.hash.slice(1));
+}
+
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <ProgressProvider>
-      <HashRouter>
+      <BrowserRouter basename={BASE.replace(/\/$/, '') || '/'}>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Landing />} />
@@ -34,7 +42,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>
-      </HashRouter>
+      </BrowserRouter>
     </ProgressProvider>
   </React.StrictMode>
 );
