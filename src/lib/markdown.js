@@ -1,6 +1,10 @@
 import { marked } from 'marked';
 import katex from 'katex';
 
+// Images in the notes are written as src="images/…" (files in public/images). Pages now live at
+// nested paths such as /m/ed/notes/…, so point them at the site root.
+const BASE = (import.meta.env && import.meta.env.BASE_URL) || '/';
+
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 export function tex(t, displayMode = false) {
@@ -20,6 +24,7 @@ export function md(src, inline = false) {
   const html = inline ? marked.parseInline(text) : marked.parse(text);
   return html
     .replace(/@@M(\d+)@@/g, (_, i) => tex(math[i][0], math[i][1]))
+    .replace(/(<img[^>]*?\ssrc=")(?:\.\/)?images\//g, `$1${BASE}images/`)
     .replace(/<table>/g, '<div class="tbl"><table>')
     .replace(/<\/table>/g, '</table></div>');
 }
