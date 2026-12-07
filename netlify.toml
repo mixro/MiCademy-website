@@ -8,3 +8,11 @@
 
 # Every page is a real HTML file in dist (written by scripts/seo.mjs), so no SPA rewrite is
 # needed. Unknown URLs get dist/404.html with a real 404 status, which Netlify serves by default.
+
+# The old Netlify address now permanently redirects to the custom domain, keeping the path,
+# so old links and search results land on the same page at micademy.micepdev.com.
+[[redirects]]
+  from = "https://micademy.netlify.app/*"
+  to = "https://micademy.micepdev.com/:splat"
+  status = 301
+  force = true
