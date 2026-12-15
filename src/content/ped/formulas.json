@@ -199,5 +199,25 @@
   {
     "title": "Junction temperature",
     "tex": "T_j = T_a + P_{loss}\\left(R_{j\\text{-}c} + R_{c\\text{-}hs} + R_{hs\\text{-}amb}\\right)"
+  },
+  {
+    "title": "Rectification efficiency",
+    "tex": "\\eta = \\frac{P_{dc}}{P_{ac}} = \\frac{V_{dc}I_{dc}}{V_{rms}I_{rms}}"
+  },
+  {
+    "title": "Ripple factor",
+    "tex": "r = \\sqrt{\\left(\\frac{V_{rms}}{V_{dc}}\\right)^2 - 1}"
+  },
+  {
+    "title": "Half-wave diode, RL load",
+    "tex": "V_{dc} = \\frac{V_m}{2\\pi}(1 - \\cos\\beta)"
+  },
+  {
+    "title": "Half-wave controlled, RL load",
+    "tex": "V_{dc} = \\frac{V_m}{2\\pi}(\\cos\\alpha - \\cos\\beta)"
+  },
+  {
+    "title": "Half-wave controlled, R load: power",
+    "tex": "P = \\frac{V_m^2}{4\\pi R}\\left[(\\pi - \\alpha) + \\frac{\\sin2\\alpha}{2}\\right]"
   }
 ]

@@ -1,6 +1,6 @@
 # Introduction to power electronics
 
-*Lecture 1 · EEU 08104 Power Electronics Design*
+*Lecture 1 (2025/26 and 2026/27 slides) · EEU 08104 Power Electronics Design*
 
 ## What power electronics is
 
@@ -22,6 +22,46 @@ The control takes different forms:
 - The **controller** compares the measured output with the reference and decides when each switch turns on and off. This is done with various **switching techniques**, in open or closed loop.
 - Because the switches are either on (almost no voltage) or off (almost no current), very little power is lost in them. This is why converters can be highly efficient.
 
+### The four building blocks
+
+| Block | What it is | Examples |
+|---|---|---|
+| **Power source** | Where the energy comes from | Grid, solar PV array, battery, generator |
+| **Power converter** | Semiconductor switches that change the voltage or current form | Rectifier, chopper, inverter |
+| **Control circuit** | Sensors measure voltage and current; a controller produces the switching pulses, often **PWM** | Microcontroller, DSP, PWM IC |
+| **Load** | What uses the converted power | Motor, battery, appliance |
+
+The aim is to supply the load with energy **in the form it needs** (voltage, current, frequency) **and at the level it needs**. Typical uses are renewable energy systems, electric vehicles, industrial motor drives, battery chargers and power supplies.
+
+<figure class="fig"><svg viewBox="0 0 600 300" role="img" aria-label="Solar PV and grid sources feeding a common DC bus with battery storage; an inverter supplies the AC loads."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-fill"/></marker></defs><rect x="10" y="40" width="90" height="50" rx="10" class="d-box "/><text x="55.0" y="62.0" text-anchor="middle" class="d-t b">Solar PV</text><text x="55.0" y="78.0" text-anchor="middle" class="d-t s m">DC source</text><rect x="125" y="40" width="100" height="50" rx="10" class="d-box c"/><text x="175.0" y="62.0" text-anchor="middle" class="d-t b">Charge</text><text x="175.0" y="78.0" text-anchor="middle" class="d-t s">controller (MPPT)</text><rect x="250" y="40" width="90" height="50" rx="10" class="d-box a"/><text x="295.0" y="62.0" text-anchor="middle" class="d-t b">DC–DC</text><text x="295.0" y="78.0" text-anchor="middle" class="d-t s">converter</text><rect x="10" y="150" width="90" height="50" rx="10" class="d-box "/><text x="55.0" y="172.0" text-anchor="middle" class="d-t b">Grid</text><text x="55.0" y="188.0" text-anchor="middle" class="d-t s m">AC source</text><rect x="125" y="150" width="215" height="50" rx="10" class="d-box a"/><text x="232.5" y="172.0" text-anchor="middle" class="d-t b">AC–DC converter</text><text x="232.5" y="188.0" text-anchor="middle" class="d-t s">(rectifier or inverter)</text><line x1="380" y1="25" x2="380" y2="215" class="d-ax"/><text x="380" y="18" text-anchor="middle" class="d-t s b">DC bus</text><rect x="410" y="95" width="90" height="50" rx="10" class="d-box a"/><text x="455.0" y="117.0" text-anchor="middle" class="d-t b">DC–AC</text><text x="455.0" y="133.0" text-anchor="middle" class="d-t s">inverter</text><rect x="525" y="85" width="65" height="70" rx="10" class="d-box b"/><text x="557.5" y="109.0" text-anchor="middle" class="d-t b">Loads</text><text x="557.5" y="125.0" text-anchor="middle" class="d-t s m">home</text><text x="557.5" y="141.0" text-anchor="middle" class="d-t s m">industry</text><rect x="330" y="240" width="100" height="48" rx="10" class="d-box "/><text x="380.0" y="261.0" text-anchor="middle" class="d-t b">Battery</text><text x="380.0" y="277.0" text-anchor="middle" class="d-t s m">storage</text><line x1="100" y1="65" x2="123" y2="65" class="d-ax" marker-end="url(#ah)"/><line x1="225" y1="65" x2="248" y2="65" class="d-ax" marker-end="url(#ah)"/><line x1="340" y1="65" x2="378" y2="65" class="d-ax" marker-end="url(#ah)"/><line x1="100" y1="175" x2="123" y2="175" class="d-ax" marker-end="url(#ah)"/><line x1="340" y1="175" x2="378" y2="175" class="d-ax" marker-start="url(#ah)" marker-end="url(#ah)"/><line x1="380" y1="120" x2="408" y2="120" class="d-ax" marker-end="url(#ah)"/><line x1="500" y1="120" x2="523" y2="120" class="d-ax" marker-end="url(#ah)"/><line x1="380" y1="217" x2="380" y2="238" class="d-ax" marker-start="url(#ah)" marker-end="url(#ah)"/></svg><figcaption>A typical renewable-energy system built around a DC bus. The double arrows mark the links that carry power both ways.</figcaption></figure>
+
+- Solar PV and the grid are the energy sources; the charge controller tracks the PV maximum power point and manages charging.
+- The battery stores surplus energy; the inverter turns the DC bus into AC for household, commercial and industrial loads.
+- The grid converter is a rectifier when it charges the bus and an inverter when the bus feeds power back. Converters that pass power **both ways** are called **bidirectional**.
+
+## Power semiconductor devices
+
+The switches in the power processor are power semiconductor devices.
+
+| Device | Full name | Main function |
+|---|---|---|
+| **Diode** | Power (semiconductor) diode | Lets current flow mainly in one direction; not controllable |
+| **SCR** | Silicon controlled rectifier (thyristor) | Turned **on** by a gate pulse, turns off when its current falls to zero |
+| **TRIAC** | Triode for alternating current | A bidirectional thyristor; controls AC power in both directions |
+| **GTO** | Gate turn-off thyristor | Turned both **on and off** by gate signals |
+| **Power BJT** | Bipolar junction transistor | Current-controlled switch, now largely replaced by MOSFETs and IGBTs |
+| **Power MOSFET** | Metal oxide semiconductor field effect transistor | Very fast switching at low to medium power |
+| **IGBT** | Insulated gate bipolar transistor | Fast switching at high power (drives, inverters, EVs) |
+
+## Converter topologies
+
+A **topology** is the electrical arrangement and interconnection of the switches, energy-storage parts (inductors, capacitors), transformers and filters that determines how a converter transfers and processes power.
+
+The topology decides the voltage and current capability, the direction of power flow, whether there is **isolation**, the efficiency, ripple and harmonics, and the complexity, cost and reliability.
+
+- **Non-isolated** converters (buck, boost, buck-boost) have a direct electrical path from input to output.
+- **Isolated** converters (flyback, forward, full-bridge) pass the power through a **high-frequency transformer**, giving galvanic isolation for safety and allowing large step-up or step-down ratios.
+
 ## Types of conversion
 
 | Conversion | Topology | Examples | Applications |
@@ -35,6 +75,30 @@ The control takes different forms:
 - **DC–DC:** a DC source of one magnitude is converted to another, larger or smaller, for example a battery feeding telecommunications equipment.
 - **DC–AC:** a DC source is switched to produce an alternating voltage, for example for variable-speed AC drives.
 - **AC–AC:** the input is switched on and off once in each half cycle to give a phase-controlled output of the same fundamental frequency but lower voltage.
+
+### The main types in each family
+
+**AC–DC (rectifiers)**
+- **Uncontrolled** (diodes, fixed output): single-phase half-wave, single-phase full-wave (centre-tapped or bridge), three-phase bridge. An ideal single-phase bridge with a resistive load gives $V_{dc} = 2V_m/\pi$.
+- **Controlled** (SCRs, output set by the firing angle $\alpha$): single-phase half-controlled, single-phase fully controlled, three-phase controlled bridge.
+
+**DC–DC (choppers)** use high-frequency switching to turn a fixed DC input into a variable DC output. Ideal values in continuous conduction, with duty cycle $D$:
+
+| Converter | Action | Output |
+|---|---|---|
+| **Buck** | Steps down | $V_o = DV_{in}$ |
+| **Boost** | Steps up | $V_o = \dfrac{V_{in}}{1 - D}$ |
+| **Buck-boost** (inverting) | Steps up or down, reverses polarity | $V_o = -\dfrac{D}{1 - D}V_{in}$ |
+
+**DC–AC (inverters)** are essential for PV and batteries, which supply DC, while most appliances need AC.
+- **Single-phase half bridge:** two switches; the output swings between a positive and a negative level.
+- **Single-phase full bridge (H-bridge):** four switches.
+- **Three-phase:** six switches in three legs, for three-phase loads such as motors.
+
+**AC–AC** converters change the voltage, the frequency, or both.
+- **AC voltage controller:** changes the rms output voltage at the **same** frequency (dimmers, heater and fan control).
+- **Cycloconverter:** changes AC at one frequency directly to AC at another, **without an intermediate DC link**.
+- **Matrix converter:** AC to AC directly through an array of controlled **bidirectional** switches.
 
 ## Course outline
 
@@ -53,3 +117,5 @@ A **rectifier** converts an AC signal into a **unidirectional** signal using sem
 - **Diode rectifiers** give a **fixed** output voltage.
 - To get a **controlled** output voltage, **thyristors** (or transistors) replace the diodes. The output voltage is varied by changing the **delay (firing) angle** $\alpha$ of the devices. These are **phase-controlled rectifiers**, also called AC–DC converters.
 - Both kinds come as **single-phase** and **three-phase** converters.
+
+The 2026/27 Lecture 1 tutorial questions are answered in the tutorial *Lectures 1 and 2 tutorial questions*.

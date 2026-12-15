@@ -438,19 +438,19 @@
         {
           "id": "01-introduction",
           "title": "Introduction to power electronics",
-          "summary": "Conversion types, the power processor, course outline",
+          "summary": "System blocks, switching devices, topologies, the four conversion types",
           "file": "notes/01-introduction.md"
         },
         {
           "id": "02-diode-rectifiers",
           "title": "Diode rectifiers",
-          "summary": "Half-wave R and RL, full-wave bridge, three-phase bridge",
+          "summary": "Half-wave R and RL, efficiency and ripple, centre-tapped and bridge, three-phase bridge",
           "file": "notes/02-diode-rectifiers.md"
         },
         {
           "id": "03-phase-controlled-rectifiers",
           "title": "Single-phase controlled rectifiers",
-          "summary": "Firing angle, R and inductive loads, design, ripple, harmonics",
+          "summary": "Firing angle, half-wave R and RL, bridge R and inductive loads, design, ripple, harmonics",
           "file": "notes/03-phase-controlled-rectifiers.md"
         },
         {
@@ -541,6 +541,12 @@
           "title": "Inverter worked examples",
           "summary": "Half and full bridge, six-step and PWM",
           "file": "tutorials/inverter-examples.md"
+        },
+        {
+          "id": "lectures-1-2",
+          "title": "Lectures 1 and 2 tutorial questions (2026/27)",
+          "summary": "Systems and topologies, diode and controlled rectifiers, 23 questions answered",
+          "file": "tutorials/lectures-1-2.md"
         },
         {
           "id": "test-2024-12",

@@ -1,6 +1,6 @@
 # Diode rectifiers
 
-*Lecture 1 · EEU 08104 Power Electronics Design*
+*Lecture 1 (2025/26 slides) and Lecture 2 (2026/27 slides) · EEU 08104 Power Electronics Design*
 
 Diode rectifiers give a fixed DC output. Throughout, the supply is $v_s = V_m \sin\omega t$ with $V_m = \sqrt2\,V_s$, and the diodes are ideal (zero voltage when conducting).
 
@@ -20,6 +20,37 @@ Diode rectifiers give a fixed DC output. Throughout, the supply is $v_s = V_m \s
 | Average current | $I_{dc} = I_m/\pi$ |
 | rms voltage | $V_{rms} = V_m/2$ |
 | rms current | $I_{rms} = I_m/2$ |
+
+### Performance of the half-wave rectifier
+
+The quality of a rectifier is judged by a few ratios (resistive load, ideal diode):
+
+| Parameter | Definition | Half-wave value |
+|---|---|---|
+| Rectification efficiency | $\eta = \dfrac{P_{dc}}{P_{ac}} = \dfrac{V_{dc}I_{dc}}{V_{rms}I_{rms}}$ | $\dfrac{(V_m/\pi)^2}{(V_m/2)^2} = \dfrac{4}{\pi^2} = 40.5\%$ |
+| Form factor | $FF = \dfrac{V_{rms}}{V_{dc}}$ | $\pi/2 = 1.57$ |
+| Ripple factor | $r = \dfrac{V_{ac}}{V_{dc}} = \sqrt{FF^2 - 1}$ | $1.21$ |
+| Peak inverse voltage | Largest reverse voltage on the diode | $V_m$ |
+
+**Limitations:** high ripple factor, poor voltage regulation, high form factor and low efficiency. The transformer also carries a DC current, which can saturate its core. This is why full-wave circuits are preferred.
+
+> **Note on the 2026/27 slides.** The slides give $\eta = 40.6\%$; the exact value $4/\pi^2$ is $40.5\%$ (40.6% is a common rounding in textbooks).
+
+### Worked example: diode with internal resistance
+
+*A diode with an internal (forward) resistance of 20 Ω supplies a 1000 Ω load from a 110 V supply. Find the peak load current, the DC load current, the AC (rms) load current and the DC diode voltage.*
+
+The diode resistance $r_f$ is in series with the load, so all currents use $R_L + r_f = 1020\ \Omega$. Taking 110 V as the rms value, $V_m = \sqrt2 \times 110 = 155.6$ V.
+
+| Quantity | Working | Result |
+|---|---|---|
+| Peak load current | $I_m = \dfrac{V_m}{r_f + R_L} = \dfrac{155.6}{1020}$ | 152.5 mA |
+| DC load current | $I_{dc} = I_m/\pi$ | 48.5 mA |
+| AC (rms) load current | $I_{rms} = I_m/2$ | 76.3 mA |
+| DC load voltage | $V_{dc} = I_{dc}R_L$ | 48.5 V |
+| DC diode voltage | average of $v_D$ over a cycle | $-48.5$ V |
+
+The supply has zero average, so the average diode voltage is minus the average load voltage: $\overline{v_D} = -I_{dc}R_L = -48.5$ V. Working it out directly gives the same: $\frac{1}{2\pi}\left[\int_0^\pi I_m r_f\sin\theta\,d\theta + \int_\pi^{2\pi} V_m\sin\theta\,d\theta\right] = \frac{I_m r_f - V_m}{\pi} = 0.97 - 49.5 = -48.5$ V.
 
 ## Single-phase half-wave, RL load
 
@@ -42,6 +73,20 @@ The exponent can also be written $-Rt/L$, since $\omega t/\tan\theta = Rt/L$.
 
 $$V_{dc} = \frac{V_m}{2\pi}\,(1 - \cos\beta)$$
 
+The average current and the current equation can also be written with the time constant $\tau = L/R$ and $\phi$ for the load angle (the 2026/27 slides use $\phi$ where these notes use $\theta$):
+
+$$I_{dc} = \frac{V_{dc}}{R} = \frac{V_m}{2\pi R}(1 - \cos\beta), \qquad i(t) = \frac{V_m}{Z}\left[\sin(\omega t - \phi) + \sin\phi\; e^{-t/\tau}\right]$$
+
+and the extinction angle $\beta$ is the root of
+
+$$\sin(\beta - \phi) + \sin\phi\; e^{-\beta R/(\omega L)} = 0$$
+
+**How it works.** In the positive half cycle the diode conducts and energy builds up in the inductor's magnetic field. When the supply goes negative the inductor releases that energy and keeps the current flowing in the same direction, so the diode stays forward biased until the current reaches zero at $\beta$. Between $\pi$ and $\beta$ the load voltage is negative and $v_L$ is negative.
+
+### Example: average output with a known extinction angle
+
+*$v_s = 100\sin 314t$, $\beta = 210°$, $R = 20\ \Omega$.* $V_m = 100$ V; $V_{dc} = \frac{100}{2\pi}(1 - \cos210°) = 15.92 \times 1.866 = 29.7$ V; $I_{dc} = 29.7/20 = 1.49$ A.
+
 ## Single-phase full-wave bridge, resistive load
 
 <figure class="fig"><svg viewBox="0 0 600 290" role="img" aria-label="Single-phase diode bridge: D1 and D2 conduct in the positive half cycle, D3 and D4 in the negative."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-fill"/></marker></defs><line x1="200" y1="40" x2="400" y2="40" class="d-ax" /><line x1="200" y1="250" x2="400" y2="250" class="d-ax" /><line x1="200" y1="145" x2="200" y2="82.5" class="d-ax" /><line x1="200" y1="102.5" x2="200" y2="40" class="d-ax" /><path d="M188 102.5 L212 102.5 L200 82.5 Z" class="d-box b"/><line x1="188" y1="82.5" x2="212" y2="82.5" class="d-ax w" /><text x="180" y="97.5" text-anchor="end" class="d-t s">D1</text><line x1="200" y1="250" x2="200" y2="187.5" class="d-ax" /><line x1="200" y1="207.5" x2="200" y2="145" class="d-ax" /><path d="M188 207.5 L212 207.5 L200 187.5 Z" class="d-box b"/><line x1="188" y1="187.5" x2="212" y2="187.5" class="d-ax w" /><text x="180" y="202.5" text-anchor="end" class="d-t s">D4</text><line x1="400" y1="145" x2="400" y2="82.5" class="d-ax" /><line x1="400" y1="102.5" x2="400" y2="40" class="d-ax" /><path d="M388 102.5 L412 102.5 L400 82.5 Z" class="d-box b"/><line x1="388" y1="82.5" x2="412" y2="82.5" class="d-ax w" /><text x="380" y="97.5" text-anchor="end" class="d-t s">D3</text><line x1="400" y1="250" x2="400" y2="187.5" class="d-ax" /><line x1="400" y1="207.5" x2="400" y2="145" class="d-ax" /><path d="M388 207.5 L412 207.5 L400 187.5 Z" class="d-box b"/><line x1="388" y1="187.5" x2="412" y2="187.5" class="d-ax w" /><text x="380" y="202.5" text-anchor="end" class="d-t s">D2</text><line x1="200" y1="145" x2="278" y2="145" class="d-ax" /><circle cx="300" cy="145" r="22" class="d-box"/><path d="M288 145 q6 -12 12 0 t12 0" class="d-ax"/><line x1="322" y1="145" x2="400" y2="145" class="d-ax" /><text x="300" y="115" text-anchor="middle" class="d-t b">v<tspan dy="4" font-size="10">s</tspan></text><circle cx="200" cy="145" r="3.5" class="d-dot"/><circle cx="400" cy="145" r="3.5" class="d-dot"/><line x1="400" y1="40" x2="500" y2="40" class="d-ax" /><line x1="400" y1="250" x2="500" y2="250" class="d-ax" /><line x1="500" y1="40" x2="500" y2="120.0" class="d-ax" /><line x1="500" y1="170.0" x2="500" y2="250" class="d-ax" /><polyline class="d-ax" points="500.0,120.0 508.0,124.2 492.0,132.5 508.0,140.8 492.0,149.2 508.0,157.5 492.0,165.8 500.0,170.0"/><text x="516" y="150.0" text-anchor="start" class="d-t s">R</text><circle cx="400" cy="40" r="3.5" class="d-dot"/><circle cx="400" cy="250" r="3.5" class="d-dot"/><text x="540" y="80" text-anchor="middle" class="d-t s">+</text><text x="540" y="220" text-anchor="middle" class="d-t s">−</text><text x="548" y="150" text-anchor="start" class="d-t b">v<tspan dy="4" font-size="10">o</tspan></text></svg><figcaption>Single-phase full-wave bridge. In the positive half cycle current flows D1 → load → D2; in the negative half cycle D3 → load → D4. The load current is always in the same direction.</figcaption></figure>
@@ -60,6 +105,30 @@ $$V_{dc} = \frac{V_m}{2\pi}\,(1 - \cos\beta)$$
 | rms voltage | $V_{rms} = V_m/\sqrt2$ |
 
 Each diode must block the full peak $V_m$ in its off half cycle.
+
+## Centre-tapped full-wave rectifier
+
+A transformer with a **centre-tapped** secondary feeds two diodes. Each half of the secondary supplies $v_s = V_m\sin\omega t$ (so the whole winding gives $2V_m$). D1 conducts in the positive half cycle and D2 in the negative one, and both drive current through the load in the same direction.
+
+| Quantity | Centre-tapped | Bridge |
+|---|---|---|
+| Diodes | 2 | 4 |
+| Average voltage | $V_{dc} = \dfrac{1}{2\pi}\displaystyle\int_0^{2\pi} \lvert V_m\sin\theta\rvert\,d\theta = \dfrac{2V_m}{\pi}$ | $\dfrac{2V_m}{\pi}$ |
+| rms voltage | $V_m/\sqrt2$ | $V_m/\sqrt2$ |
+| Peak inverse voltage | $2V_m$ (the off diode sees the whole secondary) | $V_m$ |
+| Transformer | Centre tap needed, each half used half the time | Plain secondary, fully used |
+
+For both, $\eta = 8/\pi^2 = 81.1\%$, $FF = \pi/(2\sqrt2) = 1.11$ and $r = 0.483$: twice the efficiency of the half-wave circuit and much less ripple.
+
+## Full-wave rectifier with an RL load
+
+The analysis is like the half-wave RL case, but the next pair of diodes takes over every half cycle, so the current never has to fall to zero. In steady state the load sees the full rectified sine, so $V_{dc} = 2V_m/\pi$ and $V_{rms} = V_m/\sqrt2$, as with a resistive load; the inductor only smooths the current.
+
+$$i_o(\theta) = \frac{V_m}{Z}\left[\sin(\theta - \phi) + \frac{2\sin\phi}{1 - e^{-\pi R/(\omega L)}}\,e^{-\theta R/(\omega L)}\right], \qquad 0 \le \theta \le \pi$$
+
+This repeats every $\pi$. $I_{dc} = 2V_m/(\pi R)$; the larger $\omega L/R$, the flatter the current. With a very large $L$ the current is practically constant at $I_{dc}$.
+
+> **Note on the 2026/27 slides.** The "full-wave rectifier with R-L load" slide repeats the resistive-load formulas without comment. They are still right for the output **voltage** (continuous current), but the current is no longer $V_m\sin\theta/R$.
 
 ## Three-phase bridge rectifier
 

@@ -600,6 +600,97 @@
       ],
       "answer": 2,
       "explain": "T_j = 25 + 62.5 × 6 = 400 °C, far above the silicon limit, so a heat sink is essential."
+    },
+    {
+      "type": "mcq",
+      "topic": "Introduction",
+      "q": "Which part of a power electronic system produces the PWM switching pulses?",
+      "options": [
+        "The power source",
+        "The power converter",
+        "The control circuit",
+        "The load"
+      ],
+      "answer": 2,
+      "explain": "Sensors measure voltage and current and the controller turns that into switching pulses, often PWM, for the converter's switches."
+    },
+    {
+      "type": "mcq",
+      "topic": "Introduction",
+      "q": "Which device can be turned both on and off by its gate?",
+      "options": [
+        "SCR",
+        "Power diode",
+        "TRIAC",
+        "GTO"
+      ],
+      "answer": 3,
+      "explain": "A GTO (gate turn-off thyristor) is turned off by a negative gate current; an SCR or TRIAC only turns off when its current falls to zero."
+    },
+    {
+      "type": "mcq",
+      "topic": "Introduction",
+      "q": "Which converter changes AC at one frequency directly to another frequency without a DC link?",
+      "options": [
+        "AC voltage controller",
+        "Cycloconverter",
+        "Inverter",
+        "Chopper"
+      ],
+      "answer": 1,
+      "explain": "A cycloconverter is a direct AC–AC frequency changer. An AC voltage controller keeps the supply frequency."
+    },
+    {
+      "type": "mcq",
+      "topic": "Diode rectifiers",
+      "q": "What is the rectification efficiency of an ideal half-wave rectifier with a resistive load?",
+      "options": [
+        "40.5%",
+        "63.7%",
+        "81.1%",
+        "100%"
+      ],
+      "answer": 0,
+      "explain": "$\\eta = (V_m/\\pi)^2/(V_m/2)^2 = 4/\\pi^2 = 40.5\\%$. Full-wave circuits double it to $8/\\pi^2 = 81.1\\%$."
+    },
+    {
+      "type": "mcq",
+      "topic": "Diode rectifiers",
+      "q": "What peak inverse voltage must each diode of a centre-tapped full-wave rectifier withstand?",
+      "options": [
+        "$V_m/2$",
+        "$V_m$",
+        "$\\sqrt2V_m$",
+        "$2V_m$"
+      ],
+      "answer": 3,
+      "explain": "The off diode sees the whole secondary, $2V_m$. In a bridge each diode only sees $V_m$."
+    },
+    {
+      "type": "mcq",
+      "topic": "RL load",
+      "q": "A half-wave diode rectifier with $V_m = 100$ V feeds an RL load with extinction angle 210°. What is $V_{dc}$?",
+      "options": [
+        "31.8 V",
+        "29.7 V",
+        "15.9 V",
+        "2.1 V"
+      ],
+      "answer": 1,
+      "explain": "$V_{dc} = \\frac{V_m}{2\\pi}(1 - \\cos\\beta) = 15.92 \\times 1.866 = 29.7$ V."
+    },
+    {
+      "type": "mcq",
+      "topic": "Controlled rectifiers",
+      "q": "For a controlled half-wave rectifier with an RL load, the average output voltage is",
+      "options": [
+        "$\\frac{V_m}{2\\pi}(1 + \\cos\\alpha)$",
+        "$\\frac{V_m}{2\\pi}(\\cos\\alpha - \\cos\\beta)$",
+        "$\\frac{2V_m}{\\pi}\\cos\\alpha$",
+        "$\\frac{V_m}{\\pi}(1 - \\cos\\beta)$"
+      ],
+      "answer": 1,
+      "explain": "The SCR conducts from $\\alpha$ to the extinction angle $\\beta$, so $V_{dc} = \\frac{1}{2\\pi}\\int_\\alpha^\\beta V_m\\sin\\theta\\,d\\theta$."
     }
   ]
 }

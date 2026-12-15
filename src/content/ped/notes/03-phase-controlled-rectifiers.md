@@ -1,6 +1,6 @@
 # Single-phase controlled rectifiers
 
-*Lecture 1 · EEU 08104 Power Electronics Design*
+*Lecture 1 (2025/26 slides) and Lecture 2 (2026/27 slides) · EEU 08104 Power Electronics Design*
 
 In a phase-controlled rectifier the diodes are replaced by **thyristors** (or transistors). A thyristor only starts conducting when it is forward biased **and** receives a gate pulse, so delaying the pulse by the **firing (delay) angle** $\alpha$ controls the output voltage.
 
@@ -18,6 +18,12 @@ $$V_{rms} = \frac{V_m}{2}\left(1 - \frac{\alpha}{\pi} + \frac{\sin 2\alpha}{2\pi
 
 with $I_m = V_m/R$. At $\alpha = 0$ these reduce to the diode values $V_m/\pi$ and $V_m/2$.
 
+**How it works.** In the positive half cycle the SCR's anode is positive with respect to its cathode, so it is forward biased, but it does not conduct until a **gate pulse** arrives at $\alpha$. It then conducts until the supply voltage, and with it the current, returns to zero at $\pi$.
+
+The average power to the load is
+
+$$P = I_{rms}^2R = \frac{V_{rms}^2}{R} = \frac{V_m^2}{4\pi R}\left[(\pi - \alpha) + \frac{\sin2\alpha}{2}\right]$$
+
 ### Example: half-wave, 20 Ω, 240 V, α = 40°
 
 | Quantity | Working | Result |
@@ -30,6 +36,37 @@ with $I_m = V_m/R$. At $\alpha = 0$ these reduce to the diode values $V_m/\pi$ a
 | (f) Power to the load | $I_{rms}^2R = 8.20^2 \times 20$ | 1345 W |
 
 In (e), $\alpha/\pi = 40°/180° = 0.222$.
+
+## Half-wave, RL load
+
+One SCR feeds a series R–L load. The inductor stores energy and opposes changes in current, so the SCR keeps conducting after the supply reverses.
+
+- **0 to $\alpha$:** the SCR is off; load current is zero.
+- **$\alpha$ to $\pi$:** the SCR conducts and the load voltage is positive.
+- **$\pi$ to $\beta$:** the SCR still conducts, but the load voltage is negative.
+- **At $\beta$:** the current reaches zero and the SCR turns off until the next gate pulse.
+
+With $Z = \sqrt{R^2 + (\omega L)^2}$, $\phi = \tan^{-1}(\omega L/R)$ and $\omega\tau = \omega L/R$, the current for $\alpha \le \theta \le \beta$ is
+
+$$i(\theta) = \frac{V_m}{Z}\left[\sin(\theta - \phi) - \sin(\alpha - \phi)\,e^{-(\theta - \alpha)/\omega\tau}\right]$$
+
+and the extinction angle $\beta$ is where $i(\beta) = 0$ (solve numerically). Then
+
+$$V_{dc} = \frac{1}{2\pi}\int_\alpha^\beta V_m\sin\theta\,d\theta = \frac{V_m}{2\pi}(\cos\alpha - \cos\beta), \qquad I_{dc} = \frac{V_{dc}}{R} = \frac{V_m}{2\pi R}(\cos\alpha - \cos\beta)$$
+
+At $\alpha = 0$ these become the diode half-wave RL results.
+
+### Example: 100 V, 50 Hz, R = 20 Ω, L = 0.1 H, α = 45°
+
+| Quantity | Working | Result |
+|---|---|---|
+| Peak input voltage | $V_m = \sqrt2 \times 100$ | 141.4 V |
+| Angular frequency | $\omega = 2\pi \times 50$ | 314.16 rad/s |
+| Load impedance | $Z = \sqrt{20^2 + 31.42^2}$ | 37.24 Ω |
+| Power-factor angle | $\phi = \tan^{-1}(31.42/20)$ | 57.52° |
+| Time constant | $\tau = L/R = 0.1/20$ | 5 ms |
+
+The slides stop there. Carrying on: $\omega\tau = 1.571$, and solving $i(\beta) = 0$ gives $\beta \approx 239.0°$, so $V_{dc} = \frac{141.4}{2\pi}(\cos45° - \cos239.0°) = 27.5$ V and $I_{dc} = 1.38$ A.
 
 ## Full-wave (bridge), resistive load
 
@@ -61,6 +98,8 @@ $$V_{av} = \frac{1}{\pi}\int_\alpha^{\pi+\alpha} V_m\sin\omega t\; d(\omega t) =
 - For $0 < \alpha < 90°$ the average voltage is positive: the circuit is a **rectifier**.
 - For $90° < \alpha < 180°$ the average is negative. With a source in the load (for example a DC motor running as a generator) power flows to the AC side: the circuit works as an **inverter**.
 - With a large inductance the load current is nearly constant, so its peak and rms values both equal the average.
+
+> **Note on the 2026/27 slides.** The rms-voltage line for the R–L bridge integrates from $\alpha$ to $\pi$; with continuous current the limits are $\alpha$ to $\pi + \alpha$. The printed result $V_m/\sqrt2$ is right.
 
 ### Example: full-wave, R = 20 Ω plus large L, 240 V, 50 Hz, α = 40°
 

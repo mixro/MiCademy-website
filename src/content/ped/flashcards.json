@@ -178,5 +178,33 @@
   {
     "front": "Three ways heat leaves a power device",
     "back": "Conduction (through solids to the heat sink), convection (to the air, boosted by a fan), radiation."
+  },
+  {
+    "front": "Four building blocks of a power electronic system",
+    "back": "Power source (grid, PV, battery, generator), power converter (semiconductor switches), control circuit (sensors and controller making PWM pulses), load (motor, battery, appliance)."
+  },
+  {
+    "front": "Converter topology",
+    "back": "The arrangement of switches, inductors, capacitors, transformers and filters that sets how a converter transfers power: its ratings, power flow, isolation, efficiency, ripple and cost."
+  },
+  {
+    "front": "Isolated vs non-isolated converter",
+    "back": "Isolated: power passes through a high-frequency transformer (galvanic isolation, big ratios). Non-isolated: direct path from input to output (simpler, cheaper)."
+  },
+  {
+    "front": "Three AC–AC converter types",
+    "back": "AC voltage controller (same frequency, lower rms), cycloconverter (new frequency, no DC link), matrix converter (bidirectional switch array)."
+  },
+  {
+    "front": "Half-wave rectifier: efficiency, form factor, ripple factor",
+    "back": "$\\eta = 40.5\\%$, $FF = 1.57$, $r = 1.21$. Full-wave: 81.1%, 1.11, 0.483."
+  },
+  {
+    "front": "Centre-tapped vs bridge full-wave rectifier",
+    "back": "Both give $V_{dc} = 2V_m/\\pi$. Centre-tapped: 2 diodes, PIV $2V_m$, needs a centre tap. Bridge: 4 diodes, PIV $V_m$."
+  },
+  {
+    "front": "Controlled half-wave with RL load: the four intervals",
+    "back": "0–α: SCR off. α–π: conducts, $v_o > 0$. π–β: still conducts, $v_o < 0$. At β: current zero, SCR off."
   }
 ]
