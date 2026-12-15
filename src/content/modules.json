@@ -444,13 +444,13 @@
         {
           "id": "02-diode-rectifiers",
           "title": "Diode rectifiers",
-          "summary": "Half-wave R and RL, efficiency and ripple, centre-tapped and bridge, three-phase bridge",
+          "summary": "Half-wave, centre-tapped and bridge with R and RL loads, efficiency and ripple, worked tutorials, three-phase bridge",
           "file": "notes/02-diode-rectifiers.md"
         },
         {
           "id": "03-phase-controlled-rectifiers",
           "title": "Single-phase controlled rectifiers",
-          "summary": "Firing angle, half-wave R and RL, bridge R and inductive loads, design, ripple, harmonics",
+          "summary": "SCR half-wave and full bridge with R and RL loads, waveforms, worked examples, ripple and harmonics",
           "file": "notes/03-phase-controlled-rectifiers.md"
         },
         {
