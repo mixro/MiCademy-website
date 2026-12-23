@@ -4,6 +4,7 @@ import { ChartColumn, LayoutGrid, Moon, Search, Sparkles, Sun } from 'lucide-rea
 import InstallBanner from './InstallBanner';
 import { modules } from '../lib/content';
 import { pageMeta } from '../lib/meta';
+import { applyUpdate, useOffline } from '../lib/offline';
 
 const BASE = import.meta.env.BASE_URL;
 
@@ -45,7 +46,8 @@ export default function Layout() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const [dark, toggleTheme] = useTheme();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
+  const offline = useOffline();
+  useEffect(() => { window.scrollTo(0, 0); applyUpdate(); }, [pathname]);
   // Keep the tab title and description in step with the page (the build writes the same values into each HTML file).
   useEffect(() => {
     const meta = pageMeta(modules, pathname);
@@ -95,7 +97,7 @@ export default function Layout() {
         <div className="footer-inner">
           <Link className="brand" to="/"><Logo size={22} /><Wordmark className="small" /></Link>
           <span>Study smarter. Power through the semester.</span>
-          <span className="muted">Progress is saved on this device only.</span>
+          <span className="muted">Progress is saved on this device only.{offline.ready && ' MiCademy is saved here too, so it works offline.'}</span>
         </div>
       </footer>
     </>

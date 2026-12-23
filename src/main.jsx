@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import 'katex/dist/katex.min.css';
 import './styles.css';
 import { ProgressProvider } from './lib/progress';
+import { startOffline } from './lib/offline';
 import Layout from './components/Layout';
 import Landing from './pages/Landing';
 import Modules from './pages/Modules';
@@ -23,6 +24,8 @@ const BASE = import.meta.env.BASE_URL; // "/" on Netlify, "/<repo>/" on GitHub P
 if (window.location.hash.startsWith('#/')) {
   window.history.replaceState(null, '', BASE.replace(/\/$/, '') + window.location.hash.slice(1));
 }
+
+startOffline();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

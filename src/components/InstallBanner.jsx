@@ -90,7 +90,7 @@ export default function InstallBanner() {
       <div className="install-row">
         <div className="install-copy">
           <strong>Keep MiCademy on your screen</strong>
-          <span>Open your notes in one tap, like an app.</span>
+          <span>Open your notes in one tap, even offline.</span>
         </div>
         <button className="btn small install-btn" onClick={install} aria-expanded={deferredPrompt ? undefined : help}>
           Install app

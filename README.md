@@ -23,6 +23,7 @@ Notes, quizzes, flashcards and formula sheets for every module of the Electrical
 - **Search** across every module's notes
 - **Progress** page with chapters done, best quiz scores and topics to revise
 - Light and dark mode, mobile tab bar, print-friendly notes
+- **Works offline**: the whole app is saved on the device after the first visit, and updates itself
 - Built with **Vite + React**; all content is plain Markdown and JSON files
 
 Progress is stored in the browser (localStorage), so it stays on the device you use.
@@ -131,6 +132,14 @@ Put PDFs in `public/papers/<module id>/` (for example `public/papers/ed/`) and l
 "papers": [ { "title": "Final exam 2024", "year": "2024", "file": "final-2024.pdf" } ]
 ```
 
+## Offline use and updates
+
+`npm run build` writes `dist/sw.js`, a service worker that saves the app on the device: every note, quiz, flashcard, formula, figure and font. Past papers are larger, so they are saved automatically only in the installed app (unless the phone's data saver is on). In a browser, a paper is saved when it is opened, or all at once from the **Past papers** tab.
+
+Nothing needs a version number. Each deploy lists its files with content hashes, so open and installed copies notice the change, download only the files that changed, and switch to the new version at the next page change.
+
+The service worker is off in `npm run dev`. To try it, run `npm run build` and `npm run preview`.
+
 ## Project structure
 
 ```
@@ -143,6 +152,8 @@ src/pages/                    Landing, Modules, module tabs, chapter reader, qui
 src/lib/content.js            loads modules, notes, quizzes, flashcards, formulas
 src/lib/markdown.js           Markdown + KaTeX rendering
 src/lib/progress.jsx          progress saved in the browser
+src/lib/offline.js            registers the service worker, applies updates, saves papers
+src/sw.js                     the service worker (file list filled in by scripts/offline.mjs)
 src/content/                  all module content
 public/                       app icons, screenshots (images/), past papers
 .github/workflows/deploy.yml  builds and publishes to GitHub Pages
