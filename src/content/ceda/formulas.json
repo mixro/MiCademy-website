@@ -245,5 +245,65 @@
     "title": "Initial values",
     "tex": "\\begin{gathered}f(0) = \\lim_{z\\to\\infty}F(z) \\\\ f(1) = \\lim_{z\\to\\infty}z\\left[F(z) - f(0)\\right]\\end{gathered}",
     "note": "No stability condition needed."
+  },
+  {
+    "title": "ZOH frequency response",
+    "tex": "\\begin{gathered}|G_{ZOH}(j\\omega)| = T\\left|\\frac{\\sin(\\omega T/2)}{\\omega T/2}\\right| \\\\ \\angle G_{ZOH}(j\\omega) = -\\frac{\\omega T}{2}\\end{gathered}",
+    "note": "Phase for $\\omega < \\omega_s$."
+  },
+  {
+    "title": "ZOH of a lag with time constant τ",
+    "tex": "\\frac{K(1 - e^{-T/\\tau})}{z - e^{-T/\\tau}}",
+    "note": "DC gain stays $K$."
+  },
+  {
+    "title": "Transport lag",
+    "tex": "\\begin{gathered}T_d = lT - mT,\\; 0 \\le m < 1 \\\\ G_{ZAS}(z) = \\frac{z - 1}{z^l}\\,\\mathcal{Z}_m\\{g_s(kT)\\}\\end{gathered}",
+    "note": "$g_s$ is the step response without the delay."
+  },
+  {
+    "title": "Modified z-transforms",
+    "tex": "\\begin{gathered}\\mathcal{Z}_m\\{1\\} = \\frac{1}{z - 1} \\\\ \\mathcal{Z}_m\\{e^{-pkT}\\} = \\frac{e^{-mpT}}{z - e^{-pT}}\\end{gathered}",
+    "note": "Used with transport lag."
+  },
+  {
+    "title": "Digital closed loop",
+    "tex": "G_{cl}(z) = \\frac{C(z)G_{ZAS}(z)}{1 + C(z)G_{ZAS}(z)}",
+    "note": "Poles: roots of $1 + CG_{ZAS} = 0$."
+  },
+  {
+    "title": "Analog disturbance",
+    "tex": "Y(z) = \\frac{(GG_dD)(z)}{1 + G_{ZAS}(z)C(z)}",
+    "note": "Disturbance at the plant input, $R = 0$."
+  },
+  {
+    "title": "State-transition matrix",
+    "tex": "\\begin{aligned}e^{At} &= \\mathcal{L}^{-1}\\{(sI - A)^{-1}\\} \\\\ &= \\sum_iZ_ie^{\\lambda_it}\\end{aligned}",
+    "note": "$Z_i = v_iw_i^T$, $\\sum Z_i = I$."
+  },
+  {
+    "title": "State-transition matrix, complex pair",
+    "tex": "\\begin{aligned}e^{\\sigma t}\\Big[&\\cos(\\omega_dt)I \\\\ &+ \\frac{\\sin(\\omega_dt)}{\\omega_d}(A - \\sigma I)\\Big]\\end{aligned}",
+    "note": "2 × 2 matrices."
+  },
+  {
+    "title": "Discretised state model",
+    "tex": "\\begin{gathered}A_d = e^{AT} \\\\ B_d = A^{-1}(e^{AT} - I)B\\end{gathered}",
+    "note": "If $A$ is singular, use the integral or the series."
+  },
+  {
+    "title": "Solution of the state equations",
+    "tex": "\\begin{aligned}x(k) &= A_d^kx(0) \\\\ &\\quad + \\sum_{i=0}^{k-1}A_d^{k-i-1}B_du(i)\\end{aligned}",
+    "note": "Zero-input plus zero-state."
+  },
+  {
+    "title": "Transfer function matrix",
+    "tex": "\\begin{aligned}G(z) &= C(zI - A_d)^{-1}B_d + D \\\\ &= \\sum_i\\frac{CZ_iB_d}{z - \\lambda_i} + D\\end{aligned}",
+    "note": "Size $l \\times m$ (outputs by inputs)."
+  },
+  {
+    "title": "Similarity transformation",
+    "tex": "\\begin{gathered}\\bar A = T_r^{-1}A_dT_r \\\\ \\bar B = T_r^{-1}B_d,\\; \\bar C = CT_r\\end{gathered}",
+    "note": "$T_r = V$ (eigenvectors) gives the diagonal form."
   }
 ]

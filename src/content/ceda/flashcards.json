@@ -238,5 +238,57 @@
   {
     "front": "Initial value theorem",
     "back": "f(0) = lim F(z) as z → ∞, and f(1) = lim z[F(z) − f(0)]. No stability condition needed."
+  },
+  {
+    "front": "Ideal ADC model",
+    "back": "A sampler with period $T$: no quantisation, instantaneous conversion, perfectly uniform sampling."
+  },
+  {
+    "front": "ZOH frequency response",
+    "back": "Magnitude $T\\,|\\sin(\\omega T/2)/(\\omega T/2)|$, phase $-\\omega T/2$ (for $\\omega < \\omega_s$). Zeros at multiples of $\\omega_s$."
+  },
+  {
+    "front": "$G_{ZAS}(z)$",
+    "back": "The z-domain model of DAC + analog subsystem + ADC: $(1 - z^{-1})\\,\\mathcal{Z}\\{G(s)/s\\}$."
+  },
+  {
+    "front": "Poles and zeros under a ZOH",
+    "back": "Poles map as $e^{pT}$. Zeros do not map simply; the hold moves them and can create new ones. DC gain is kept."
+  },
+  {
+    "front": "Transport lag that is not a whole number of periods",
+    "back": "Split $T_d = lT - mT$, $0 \\le m < 1$. Then $G_{ZAS}(z) = \\dfrac{z - 1}{z^l}\\,\\mathcal{Z}_m\\{g_s(kT)\\}$."
+  },
+  {
+    "front": "Sampler only in the feedback path",
+    "back": "No $Y(z)/R(z)$ exists, because $R$ enters unsampled. The characteristic equation $1 + (HGD)(z) = 0$ still does."
+  },
+  {
+    "front": "Analog disturbance in a digital loop",
+    "back": "$Y(z) = \\dfrac{(GG_dD)(z)}{1 + G_{ZAS}(z)C(z)}$. The path from $D$ has no sampler, so it is transformed as one product."
+  },
+  {
+    "front": "State of a system",
+    "back": "The smallest set of numbers that, with the future input, fixes the future behaviour. In circuits: $v_C$ and $i_L$."
+  },
+  {
+    "front": "Discretising a state model (ZOH)",
+    "back": "$A_d = e^{AT}$, $B_d = A^{-1}(e^{AT} - I)B$. $C$ and $D$ do not change. Exact at the samples."
+  },
+  {
+    "front": "Properties of $e^{At}$",
+    "back": "$\\Phi(0) = I$, $\\Phi(t_1 + t_2) = \\Phi(t_1)\\Phi(t_2)$, $\\Phi^{-1}(t) = \\Phi(-t)$."
+  },
+  {
+    "front": "Solution of $x(k + 1) = A_dx(k) + B_du(k)$",
+    "back": "$x(k) = A_d^kx(0) + \\sum_{i=0}^{k-1}A_d^{k-i-1}B_du(i)$: zero-input plus zero-state."
+  },
+  {
+    "front": "Decoupling zero",
+    "back": "A mode that cancels out of $G(z)$ because $CZ_i = 0$ (output) or $Z_iB_d = 0$ (input). The model is non-minimal."
+  },
+  {
+    "front": "Similarity transformation",
+    "back": "$\\bar A = T_r^{-1}A_dT_r$, $\\bar B = T_r^{-1}B_d$, $\\bar C = CT_r$. Same eigenvalues and $G(z)$. With $T_r = V$, $\\bar A$ is diagonal."
   }
 ]

@@ -2,7 +2,7 @@
 
 *Background from Control Engineering Analogue Design · summary notes, with the discrete form used in Lecture 4*
 
-State space is how MIMO digital controllers are designed (Chapter 8). This chapter reviews the continuous form, then shows how it is sampled.
+State space is how MIMO digital controllers are designed (Chapter 8). This chapter reviews the continuous form, then shows how it is sampled. Chapter 12 develops the discrete-time model in full, from the 2026/27 Lecture 3.
 
 ## Definitions
 
@@ -73,7 +73,7 @@ The poles −1 and −2 are the eigenvalues of $A$.
 
 $$\frac{C(s)}{R(s)} = \frac{24}{s^3 + 9s^2 + 26s + 24}$$
 
-Cross-multiply and invert: $\dddot c + 9\ddot c + 26\dot c + 24c = 24r$. Choose the **phase variables** $x_1 = c$, $x_2 = \dot c$, $x_3 = \ddot c$:
+Cross-multiply and invert: $\overset{...}{c} + 9\ddot c + 26\dot c + 24c = 24r$. Choose the **phase variables** $x_1 = c$, $x_2 = \dot c$, $x_3 = \ddot c$:
 
 $$\begin{gathered}\dot x_1 = x_2, \\ \dot x_2 = x_3, \\ \dot x_3 = -24x_1 - 26x_2 - 9x_3 + 24r\end{gathered}$$
 

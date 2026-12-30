@@ -1,6 +1,6 @@
 # Root-locus design and steady-state error
 
-*Lecture 4 class notes · EEU 08101 Control Engineering Digital Analysis*
+*Lecture 4 class notes, with steady-state error from the 2026/27 Lecture 2 · EEU 08101 Control Engineering Digital Analysis*
 
 *From the Lecture 4 class notes on root-locus-based design, with worked examples. Every number on this page was recomputed, and the places where the handwritten working goes wrong are marked.*
 
@@ -92,6 +92,22 @@ For unity feedback, $E(z) = \dfrac{R(z)}{1 + G(z)}$, and the final-value theorem
 
 A type-0 loop has a finite step error; a type-1 loop has zero step error and a finite ramp error; a type-2 loop also follows a ramp exactly.
 
+**Where the table comes from.** With loop gain $L(z) = C(z)G_{ZAS}(z)$,
+
+$$\begin{aligned}e(\infty) &= (1 - z^{-1})E(z)\Big|_{z=1} \\ &= \frac{(z - 1)R(z)}{z\,[1 + L(z)]}\bigg|_{z=1}\end{aligned}$$
+
+and the sampled inputs are
+
+$$\begin{gathered}\text{step: }\frac{z}{z - 1}, \quad \text{ramp: }\frac{Tz}{(z - 1)^2} \\ \text{parabola: }\frac{T^2z(z + 1)}{2(z - 1)^3}\end{gathered}$$
+
+Writing $L(z) = \dfrac{N(z)}{(z - 1)^nD(z)}$, the type is $n$. The limit is finite only if the poles of $L(z)$ at $z = 1$ cancel the $(z - 1)$ factors of $R(z)$. A pole at $z = 1$ plays the part of an integrator, since $e^{0T} = 1$.
+
+| Type | Step | Ramp | Parabola |
+|---|---|---|---|
+| 0 | $\dfrac{1}{1 + K_p}$ | ∞ | ∞ |
+| 1 | 0 | $\dfrac{1}{K_v}$ | ∞ |
+| 2 | 0 | 0 | $\dfrac{1}{K_a}$ |
+
 ### Example
 
 *ZOH and $G_1(s) = \dfrac{10}{s(s + 1)}$ in a unity-feedback loop. Find the steady-state errors for step, ramp and parabolic inputs.*
@@ -105,6 +121,76 @@ $$\begin{aligned}G(z) &= (1 - z^{-1})\,\mathcal{Z}\left\{\frac{10}{s^2(s + 1)}\r
 - $K_a = 0$, so $e_{ss} = \infty$ for a parabola.
 
 The results do not depend on $T$, but they only mean something if the loop is stable. With $T = 0.1$ s the loop is stable (the limit there is $K < 20.3$, Chapter 7); with $T = 1$ s, $K = 10$ is far above the limit of 2.39 and the loop is unstable.
+
+### Example: pole–zero cancellation with a type-1 loop
+
+*$G_{ZAS}(z) = \dfrac{K(z + a)}{(z - 1)(z - b)}$ and $C(z) = \dfrac{K_c(z - b)}{z - c}$, with $0 < a, b, c < 1$. Find the step and ramp errors.*
+
+The controller zero cancels the plant pole at $b$:
+
+$$L(z) = \frac{KK_c(z + a)}{(z - 1)(z - c)} \quad\text{(type 1)}$$
+
+The step error is 0. For a ramp,
+
+$$\begin{aligned}e_{ramp}(\infty) &= \frac{T}{(z - 1)L(z)}\bigg|_{z=1} \\ &= \frac{T}{KK_c}\cdot\frac{1 - c}{1 + a}\end{aligned}$$
+
+A larger gain $KK_c$, or a controller pole $c$ closer to 1, reduces the ramp error, as long as the loop stays stable.
+
+### Example: is the digital error different from the analog error?
+
+*$G(s) = \dfrac{K}{s + a}$ under proportional control with unity feedback.*
+
+- **Analog:** the DC gain is $K/a$, so $e(\infty) = \dfrac{1}{1 + K/a} = \dfrac{a}{K + a}$.
+- **Digital:** $G_{ZAS}(z) = \dfrac Ka\cdot\dfrac{1 - e^{-aT}}{z - e^{-aT}}$, so $K_p = G_{ZAS}(1) = \dfrac Ka$ and $e(\infty)$ is **the same**.
+
+The ZOH model preserves the DC gain, $G_{ZAS}(1) = G(0)$. So the same control strategy has the same steady-state error in analog or digital form, provided both loops are stable. The digital loop has an upper limit on $K$ that the analog one does not.
+
+### Example: complete analysis of a digital loop
+
+*A unity-feedback loop has $G(s) = \dfrac{s + 8}{s + 5}$, $T = 0.02$ s and $C(z) = \dfrac{0.35z}{z - 1}$. Find (a) $G_{ZAS}(z)$, (b) the closed-loop transfer function and poles, (c) the steady-state errors.*
+
+**(a) DAC, plant and ADC.**
+
+$$\frac{G(s)}{s} = \frac{s + 8}{s(s + 5)} = \frac{1.6}{s} - \frac{0.6}{s + 5}$$
+
+$$\begin{aligned}G_{ZAS}(z) &= \frac{z - 1}{z}\left[\frac{1.6z}{z - 1} - \frac{0.6z}{z - e^{-0.1}}\right] \\ &= \frac{z - 0.8477}{z - 0.9048}\end{aligned}$$
+
+The pole maps to $e^{-0.1}$. The zero moves from $s = -8$ to $z = 0.8477$, which is not $e^{-0.16} = 0.8521$.
+
+**(b) Closed loop.**
+
+$$\begin{gathered}G_{cl}(z) = \frac{N(z)}{D(z)} \\ N(z) = 0.35z(z - 0.8477) \\ D(z) = (z - 1)(z - 0.9048) + N(z)\end{gathered}$$
+
+Dividing top and bottom by 1.35, the coefficient of $z^2$ in $D(z)$:
+
+$$\begin{aligned}G_{cl}(z) &= \frac{0.2593z(z - 0.8477)}{z^2 - 1.6308z + 0.6702}\end{aligned}$$
+
+The characteristic equation $z^2 - 1.6308z + 0.6702 = 0$ gives $z = 0.8154 \pm j0.0734$, with $|z| = 0.819$: stable.
+
+**(c) Steady-state errors.** $C(z)$ has a pole at $z = 1$, so the loop is type 1 and the step error is 0. For a ramp,
+
+$$\begin{aligned}K_v &= \frac{1}{0.02}\cdot\frac{0.35(1 - 0.8477)}{1 - 0.9048} \\ &= 28\ \text{s}^{-1} \\ e_{ramp}(\infty) &= \frac{1}{28} = 0.0357\end{aligned}$$
+
+A quick check: $G_{ZAS}(1) = G(0) = 1.6$, so $K_v = 0.35 \times 1.6/0.02 = 28$ ✓.
+
+<figure class="fig"><svg viewBox="0 0 600 230" role="img" aria-label="Unit-step response of the digital loop of the example at T = 0.02 s."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-fill"/></marker></defs><polyline points="52,163 582,163" class="d-mut2"/><text x="44" y="167" text-anchor="end" class="d-t s m">0.2</text><polyline points="52,132.1 582,132.1" class="d-mut2"/><text x="44" y="136.1" text-anchor="end" class="d-t s m">0.4</text><polyline points="52,101.1 582,101.1" class="d-mut2"/><text x="44" y="105.1" text-anchor="end" class="d-t s m">0.6</text><polyline points="52,70.2 582,70.2" class="d-mut2"/><text x="44" y="74.2" text-anchor="end" class="d-t s m">0.8</text><polyline points="52,39.2 582,39.2" class="d-mut2"/><text x="44" y="43.2" text-anchor="end" class="d-t s m">1</text><text x="52" y="212" text-anchor="middle" class="d-t s m">0</text><text x="140.3" y="212" text-anchor="middle" class="d-t s m">0.2</text><text x="228.7" y="212" text-anchor="middle" class="d-t s m">0.4</text><text x="317" y="212" text-anchor="middle" class="d-t s m">0.6</text><text x="405.3" y="212" text-anchor="middle" class="d-t s m">0.8</text><text x="493.7" y="212" text-anchor="middle" class="d-t s m">1</text><text x="582" y="212" text-anchor="middle" class="d-t s m">1.2</text><polyline points="52,194 590,194" class="d-ax" marker-end="url(#ah)"/><polyline points="52,194 52,8" class="d-ax" marker-end="url(#ah)"/><text style="paint-order:stroke;stroke:var(--bg-elev);stroke-width:4px" x="588" y="227" text-anchor="end" class="d-t s">t (s)</text><circle cx="52" cy="153.9" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="60.8" cy="122.4" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="69.7" cy="98.1" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="78.5" cy="79.5" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="87.3" cy="65.4" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="96.2" cy="54.9" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="105" cy="47.3" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="113.8" cy="41.8" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="122.7" cy="38.1" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="131.5" cy="35.6" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="140.3" cy="34.1" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="149.2" cy="33.3" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="158" cy="33" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="166.8" cy="33" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="175.7" cy="33.3" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="184.5" cy="33.7" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="193.3" cy="34.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="202.2" cy="34.7" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="211" cy="35.3" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="219.8" cy="35.8" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="228.7" cy="36.3" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="237.5" cy="36.7" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="246.3" cy="37.1" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="255.2" cy="37.4" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="264" cy="37.7" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="272.8" cy="38" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="281.7" cy="38.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="290.5" cy="38.4" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="299.3" cy="38.6" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="308.2" cy="38.7" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="317" cy="38.8" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="325.8" cy="38.9" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="334.7" cy="39" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="343.5" cy="39" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="352.3" cy="39.1" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="361.2" cy="39.1" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="370" cy="39.1" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="378.8" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="387.7" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="396.5" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="405.3" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="414.2" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="423" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="431.8" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="440.7" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="449.5" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="458.3" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="467.2" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="476" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="484.8" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="493.7" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="502.5" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="511.3" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="520.2" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="529" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="537.8" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="546.7" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="555.5" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="564.3" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="573.2" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><circle cx="582" cy="39.2" r="4" class="d-dot" style="fill:var(--link)"/><text style="paint-order:stroke;stroke:var(--bg-elev);stroke-width:4px" x="184.5" y="63" text-anchor="start" class="d-t s a">peak 1.04 at t = 0.24 s</text></svg><figcaption>Unit-step response at the sampling instants, T = 0.02 s. It starts at 0.259, because both C(z) and the plant pass a step straight through, overshoots by 4% and settles at 1: zero step error.</figcaption></figure>
+
+**In MATLAB:**
+
+```matlab
+T = 0.02;
+Gzas = c2d(tf([1 8], [1 5]), T, 'zoh');  % (z - 0.8477)/(z - 0.9048)
+C = tf([0.35 0], [1 -1], T);             % 0.35z/(z - 1)
+Gcl = feedback(C*Gzas, 1)
+pole(Gcl), step(Gcl), grid on            % 0.8154 +/- j0.0734
+Kv = 0.35*dcgain(Gzas)/T                 % 28, so e_ramp = 1/28
+```
+
+**In Simulink:**
+
+<figure class="fig"><svg viewBox="0 0 600 225" role="img" aria-label="Simulink model: Step, sum, discrete transfer function, transfer function, scope, with a zero-order hold in the feedback path."><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="d-fill"/></marker></defs><rect x="10" y="33" width="70" height="44" rx="10" class="d-box "/><text x="45" y="60" text-anchor="middle" class="d-t b">Step</text><polyline points="80,55 118,55" class="d-ax" marker-end="url(#ah)"/><circle cx="130" cy="55" r="12" class="d-box"/><polyline points="121.5,46.5 138.5,63.5" class="d-ax"/><polyline points="121.5,63.5 138.5,46.5" class="d-ax"/><text x="111" y="46" text-anchor="middle" class="d-t s">+</text><text x="115" y="84" text-anchor="middle" class="d-t s">−</text><polyline points="142,55 180,55" class="d-ax" marker-end="url(#ah)"/><rect x="180.0" y="27" width="120" height="56" rx="10" class="d-box a"/><text x="240" y="48" text-anchor="middle" class="d-t b">0.35z</text><polyline points="218,55 262,55" class="d-ax"/><text x="240" y="73" text-anchor="middle" class="d-t b">z − 1</text><text x="240" y="100" text-anchor="middle" class="d-t s m">Discrete Transfer Fcn</text><polyline points="300,55 340,55" class="d-ax" marker-end="url(#ah)"/><rect x="340.0" y="27" width="110" height="56" rx="10" class="d-box a"/><text x="395" y="48" text-anchor="middle" class="d-t b">s + 8</text><polyline points="373,55 417,55" class="d-ax"/><text x="395" y="73" text-anchor="middle" class="d-t b">s + 5</text><text x="395" y="100" text-anchor="middle" class="d-t s m">Transfer Fcn</text><polyline points="450,55 520,55" class="d-ax" marker-end="url(#ah)"/><rect x="520" y="33" width="70" height="44" rx="10" class="d-box "/><text x="555" y="60" text-anchor="middle" class="d-t b">Scope</text><circle cx="485" cy="55" r="4" class="d-dot"/><polyline points="485,55 485,165" class="d-ax"/><polyline points="485,165 340,165" class="d-ax" marker-end="url(#ah)"/><rect x="240" y="143" width="100" height="44" rx="10" class="d-box b"/><text x="290" y="170" text-anchor="middle" class="d-t b">ZOH</text><text x="290" y="205" text-anchor="middle" class="d-t s m">sample time 0.02 s</text><polyline points="240,165 130,165" class="d-ax"/><polyline points="130,165 130,67" class="d-ax" marker-end="url(#ah)"/></svg><figcaption>Simulink model of the loop. The Discrete Transfer Fcn block holds its output between samples, so it already acts as the DAC. The Zero-Order Hold block in the feedback path acts as the ADC.</figcaption></figure>
+
+Set the sample time of both discrete blocks to 0.02 s and leave the solver on variable-step. *Lab task:* compare the scope trace with `step(Gcl)`, then add a step disturbance at the plant input.
 
 ## Design in the z-plane: a digital lead controller
 
