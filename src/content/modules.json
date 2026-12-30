@@ -156,7 +156,7 @@
       "credits": 6,
       "color": "#007aff",
       "icon": "wave",
-      "summary": "Sampling and quantisation, the z-transform and its inverse, ZOH and pulse transfer functions, sampled-data block diagrams, z-plane stability (Jury, bilinear), digital lead/lag/PID and state feedback, root-locus design and steady-state error, with an analogue design review.",
+      "summary": "Sampling and quantisation, the z-transform and its inverse, ZOH and pulse transfer functions, sampled-data block diagrams, z-plane stability (Jury, bilinear), digital lead/lag/PID and state feedback, discrete-time state-space and MIMO models, root-locus design and steady-state error, with an analogue design review.",
       "chapters": [
         {
           "id": "01-digital-control-systems",
@@ -185,13 +185,13 @@
         {
           "id": "05-zoh-pulse-transfer",
           "title": "Sampler, ZOH and pulse transfer functions",
-          "summary": "ZOH, G(z) with ZOH, Tustin, warping",
+          "summary": "ADC and DAC models, ZOH, G(z) with ZOH, transport lag, Tustin, warping",
           "file": "notes/05-zoh-pulse-transfer.md"
         },
         {
           "id": "06-block-diagrams",
           "title": "Block diagrams of sampled-data systems",
-          "summary": "Sampler rules, phantom samplers, reduction",
+          "summary": "Sampler rules, closed loop, sampled feedback, disturbances, reduction",
           "file": "notes/06-block-diagrams.md"
         },
         {
@@ -223,6 +223,12 @@
           "title": "Root-locus design and steady-state error",
           "summary": "Digital root locus, ζ in the z-plane, error constants, lead design",
           "file": "notes/11-root-locus-design.md"
+        },
+        {
+          "id": "12-discrete-state-space",
+          "title": "State-space models of discrete-time systems",
+          "summary": "State variables, discretisation, solution, transfer matrix, MIMO, similarity",
+          "file": "notes/12-discrete-state-space.md"
         }
       ],
       "quiz": "quiz.json",
@@ -230,6 +236,12 @@
       "formulas": "formulas.json",
       "papers": [],
       "tutorials": [
+        {
+          "id": "lectures-2-3",
+          "title": "Lectures 2 and 3 exercises",
+          "summary": "Twelve worked exercises on digital loop models and discrete state space",
+          "file": "tutorials/lectures-2-3.md"
+        },
         {
           "id": "tutorial-questions",
           "title": "Tutorial questions 1–44",

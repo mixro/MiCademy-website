@@ -869,6 +869,212 @@
       ],
       "answer": 0,
       "explain": "Check first that every pole of $(z - 1)F(z)$ is inside the unit circle. Here $f(k)$ is a growing oscillation."
+    },
+    {
+      "type": "mcq",
+      "topic": "ZOH and pulse transfer function",
+      "q": "The phase of a zero-order hold for $\\omega < \\omega_s$ is",
+      "options": [
+        "$-\\omega T$",
+        "$-\\omega T/2$",
+        "$0$",
+        "$-90°$"
+      ],
+      "answer": 1,
+      "explain": "$G_{ZOH}(j\\omega) = Te^{-j\\omega T/2}\\,\\sin(\\omega T/2)/(\\omega T/2)$: the phase of a delay of $T/2$."
+    },
+    {
+      "type": "mcq",
+      "topic": "ZOH and pulse transfer function",
+      "q": "The magnitude of the ZOH frequency response is zero at",
+      "options": [
+        "$\\omega = 0$",
+        "Odd multiples of $\\omega_s/2$",
+        "Multiples of $\\omega_s = 2\\pi/T$",
+        "No finite frequency"
+      ],
+      "answer": 2,
+      "explain": "$\\sin(\\omega T/2) = 0$ at $\\omega = 2\\pi n/T$. At $\\omega = 0$ the magnitude is $T$."
+    },
+    {
+      "type": "mcq",
+      "topic": "ZOH and pulse transfer function",
+      "q": "When a plant is discretised with a ZOH,",
+      "options": [
+        "Poles and zeros both map as $e^{sT}$",
+        "Poles map as $e^{pT}$, but zeros do not map simply",
+        "Zeros map as $e^{zT}$, but poles do not map simply",
+        "Neither the poles nor the DC gain is preserved"
+      ],
+      "answer": 1,
+      "explain": "Each analog pole $p$ gives a pole at $e^{pT}$. The hold moves the zeros and can create new ones."
+    },
+    {
+      "type": "short",
+      "topic": "ZOH and pulse transfer function",
+      "q": "A series R–L circuit has $R = 10\\ \\Omega$ and $L = 0.5$ H, with $T = 10$ ms. Where is the pole of its ZOH model?",
+      "answer": 0.8187,
+      "tolerance": 0.005,
+      "explain": "$\\tau = L/R = 50$ ms, so the pole is $e^{-T/\\tau} = e^{-0.2} = 0.8187$."
+    },
+    {
+      "type": "mcq",
+      "topic": "ZOH and pulse transfer function",
+      "q": "A delay of 0.31 s with $T = 0.1$ s is written $T_d = lT - mT$ with $0 \\le m < 1$. Then",
+      "options": [
+        "$l = 3$, $m = 0.1$",
+        "$l = 4$, $m = 0.9$",
+        "$l = 3$, $m = 0.9$",
+        "$l = 4$, $m = 0.1$"
+      ],
+      "answer": 1,
+      "explain": "$0.31 = 3.1T = (4 - 0.9)T$. The fraction is measured back from the next whole period."
+    },
+    {
+      "type": "mcq",
+      "topic": "Block diagrams",
+      "q": "$H_1(s)$ and $H_2(s)$ are connected with no sampler between them. The z-transfer function of the pair is",
+      "options": [
+        "$H_1(z)H_2(z)$",
+        "$\\mathcal{Z}\\{H_1(s)H_2(s)\\}$",
+        "$H_1(z) + H_2(z)$",
+        "$H_1(s)H_2(z)$"
+      ],
+      "answer": 1,
+      "explain": "Combine every block between two samplers before transforming. In general $(H_1H_2)(z) \\ne H_1(z)H_2(z)$."
+    },
+    {
+      "type": "mcq",
+      "topic": "Block diagrams",
+      "q": "In a loop where the error is analog and only the feedback signal is sampled,",
+      "options": [
+        "$Y(z)/R(z) = GD(z)/[1 + HGD(z)]$",
+        "There is no characteristic equation",
+        "No ratio $Y(z)/R(z)$ exists, but the characteristic equation does",
+        "The loop is always unstable"
+      ],
+      "answer": 2,
+      "explain": "$R$ is locked inside $(GDR)(z)$ and $(HGDR)(z)$. The characteristic equation is $1 + (HGD)(z) = 0$."
+    },
+    {
+      "type": "short",
+      "topic": "Block diagrams",
+      "q": "$G(s) = \\dfrac{2}{s + 1}$, $G_d(s) = \\dfrac1s$ at the plant input, $C(z) = 4$ and a unit impulse disturbance. What is the steady-state output?",
+      "answer": 0.2222,
+      "tolerance": 0.01,
+      "explain": "$y(\\infty) = \\dfrac{K_pA}{1 + K_cK_p} = \\dfrac{2}{1 + 8} = 0.222$."
+    },
+    {
+      "type": "short",
+      "topic": "Steady-state error",
+      "q": "$G(s) = \\dfrac{s + 8}{s + 5}$, $C(z) = \\dfrac{0.35z}{z - 1}$ and $T = 0.02$ s in unity feedback. Find $K_v$.",
+      "answer": 28,
+      "tolerance": 0.01,
+      "unit": "1/s",
+      "explain": "$G_{ZAS}(1) = G(0) = 1.6$, so $K_v = 0.35 \\times 1.6/0.02 = 28$ and $e_{ramp} = 0.0357$."
+    },
+    {
+      "type": "mcq",
+      "topic": "Steady-state error",
+      "q": "The same proportional controller is implemented in analog and in digital form (ZOH), and both loops are stable. The step error is",
+      "options": [
+        "Larger in the digital loop",
+        "Smaller in the digital loop",
+        "The same, because $G_{ZAS}(1) = G(0)$",
+        "Zero in both"
+      ],
+      "answer": 2,
+      "explain": "The ZOH model preserves the DC gain, so $K_p$ and $e(\\infty) = 1/(1 + K_p)$ are unchanged."
+    },
+    {
+      "type": "mcq",
+      "topic": "State space",
+      "q": "A series RLC circuit driven by a voltage source has natural state variables",
+      "options": [
+        "The resistor voltage and the source voltage",
+        "The capacitor voltage and the inductor current",
+        "The capacitor current and the inductor voltage",
+        "The source current only"
+      ],
+      "answer": 1,
+      "explain": "The states are the energy stores: $v_C$ and $i_L$."
+    },
+    {
+      "type": "mcq",
+      "topic": "State space",
+      "q": "A continuous plant is discretised with a ZOH. The input matrix is",
+      "options": [
+        "$B_d = e^{AT}B$",
+        "$B_d = A^{-1}(e^{AT} - I)B$",
+        "$B_d = TB$",
+        "$B_d = (I - A)^{-1}B$"
+      ],
+      "answer": 1,
+      "explain": "$B_d = \\int_0^Te^{A\\lambda}d\\lambda\\,B = A^{-1}(e^{AT} - I)B$ when $A$ is invertible. $TB$ is only the small-$T$ approximation."
+    },
+    {
+      "type": "short",
+      "topic": "State space",
+      "q": "$A$ has eigenvalues $-1 \\pm j3$ and $T = 0.1$ s. What is $|z|$ of the eigenvalues of $A_d$?",
+      "answer": 0.9048,
+      "tolerance": 0.005,
+      "explain": "$|e^{\\lambda T}| = e^{-0.1} = 0.9048$. The angle is $\\pm0.3$ rad."
+    },
+    {
+      "type": "short",
+      "topic": "State space",
+      "q": "$A_d = \\begin{bmatrix}0.9909 & 0.0861\\\\-0.1722 & 0.7326\\end{bmatrix}$, $B_d = \\begin{bmatrix}0.0045\\\\0.0861\\end{bmatrix}$, $x(0) = [1\\;\\;0]^T$ and $u(0) = 1$. Find $x_1(1)$.",
+      "answer": 0.9954,
+      "tolerance": 0.001,
+      "explain": "$x_1(1) = 0.9909 \\times 1 + 0.0045 \\times 1 = 0.9954$ (0.9955 with unrounded matrices)."
+    },
+    {
+      "type": "mcq",
+      "topic": "State space",
+      "q": "If $CZ_i = 0$ for the constituent matrix of mode $\\lambda_i$, the model has",
+      "options": [
+        "An unstable mode",
+        "An output-decoupling zero: the mode does not appear in $G(z)$",
+        "A repeated eigenvalue",
+        "A larger order than $n$"
+      ],
+      "answer": 1,
+      "explain": "The mode cancels out of $G(z)$ and the realisation is non-minimal, but the mode still exists inside."
+    },
+    {
+      "type": "mcq",
+      "topic": "State space",
+      "q": "A system has 3 states, 2 inputs and 4 outputs. $G(z)$ is",
+      "options": [
+        "$3 \\times 3$",
+        "$2 \\times 4$",
+        "$4 \\times 2$",
+        "$4 \\times 3$"
+      ],
+      "answer": 2,
+      "explain": "$G(z)$ is $l \\times m$: outputs by inputs."
+    },
+    {
+      "type": "mcq",
+      "topic": "State space",
+      "q": "A similarity transformation $x = T_rz$ leaves unchanged",
+      "options": [
+        "$A$, $B$ and $C$",
+        "The eigenvalues and the transfer function",
+        "Only the matrix $B$",
+        "The state variables"
+      ],
+      "answer": 1,
+      "explain": "$\\bar A = T_r^{-1}AT_r$ has the same characteristic polynomial, and $\\bar C(zI - \\bar A)^{-1}\\bar B + \\bar D = G(z)$."
+    },
+    {
+      "type": "short",
+      "topic": "State space",
+      "q": "A DC motor has $G(1) = \\begin{bmatrix}1 & -1.1\\\\0 & 1\\end{bmatrix}$ from $[v\\;\\;T_L]$ to $[\\omega\\;\\;i]$. Find the steady speed (rad/s) for $v = 1$ V and $T_L = 0.5$ N m.",
+      "answer": 0.45,
+      "tolerance": 0.01,
+      "unit": "rad/s",
+      "explain": "$\\omega = 1 \\times 1 - 1.1 \\times 0.5 = 0.45$ rad/s, and $i = 0.5$ A."
     }
   ]
 }
