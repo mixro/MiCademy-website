@@ -3,8 +3,8 @@
 // Pure: no browser or Vite APIs, so Node can import it too.
 
 export const SITE_NAME = 'MiCademy';
-export const HOME_TITLE = 'MiCademy · Electrical Engineering notes, quizzes and flashcards';
-export const HOME_DESC = 'Free study notes, quizzes, flashcards and formula sheets for Electrical Engineering: real-time systems, digital control, electric drives, power electronics and project management.';
+export const HOME_TITLE = 'MiCademy · Engineering notes, quizzes and flashcards';
+export const HOME_DESC = 'Free engineering notes, quizzes, flashcards, formula sheets, worked tutorials and past papers for university students. Works on any device, no sign-up.';
 
 export const TAB_LABELS = {
   notes: 'Notes',
@@ -31,7 +31,7 @@ export function pageMeta(modules, pathname) {
   if (!p.length) return home;
 
   if (p.length === 1) {
-    if (p[0] === 'modules') return { title: t('All Electrical Engineering modules'), description: clip(`Browse every MiCademy module: ${modules.map((m) => `${m.title} (${m.code})`).join(', ')}. Free notes, quizzes, flashcards and formula sheets.`), noindex: false, canonical: '/modules' };
+    if (p[0] === 'modules') return { title: t('All engineering modules'), description: clip(`Browse every MiCademy module: ${modules.map((m) => `${m.title} (${m.code})`).join(', ')}. Free notes, quizzes, flashcards and formula sheets.`), noindex: false, canonical: '/modules' };
     if (p[0] === 'search') return { title: t('Search'), description: 'Search every chapter of every MiCademy module.', noindex: true, canonical: null };
     if (p[0] === 'progress') return { title: t('Your progress'), description: 'Your chapters done and quiz scores, saved in this browser.', noindex: true, canonical: null };
     return notFound;

@@ -1,7 +1,7 @@
 {
   "name": "MiCademy",
   "short_name": "MiCademy",
-  "description": "Notes, quizzes, flashcards and formula sheets for Electrical Engineering modules.",
+  "description": "Notes, quizzes, flashcards and formula sheets for engineering students.",
   "id": "./",
   "start_url": "./",
   "scope": "./",
