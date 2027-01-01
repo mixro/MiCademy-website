@@ -31,7 +31,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const abs = (path) => SITE + path.replace(/^\//, '');
 const modUrl = (m) => abs(`/m/${m.id}`);
 
-// Every route the app has. `index` routes go in the sitemap.
+// Every route the app has. Each one gets its own HTML file.
 export function routes(mods = load()) {
   const list = ['/', '/modules', '/search', '/progress'];
   for (const m of mods) {
@@ -104,7 +104,7 @@ export function llmsTxt(mods = load()) {
   const lines = [
     `# ${NAME}`, '',
     `> ${DESC}`, '',
-    `${NAME} is a free web app for undergraduate Electrical Engineering students. Each module has chapter notes with worked examples and rendered equations, a quiz (practice mode with explanations and a timed exam mode), flashcards, a printable formula sheet, worked tutorial solutions and past papers. Progress is saved in the browser; there is no sign-up.`, '',
+    `${NAME} is a free web app of notes for undergraduate engineering students. The modules published so far are listed below. Each module has chapter notes with worked examples and rendered equations, a quiz (practice mode with explanations and a timed exam mode), flashcards, a printable formula sheet, worked tutorial solutions and past papers. Progress is saved in the browser; there is no sign-up.`, '',
     `- Site: ${SITE}`,
     `- Cost: free`,
     `- Language: English`,
@@ -124,14 +124,11 @@ export function llmsTxt(mods = load()) {
   return lines.join('\n');
 }
 
-export function sitemap(mods = load()) {
+// Only the homepage is listed, on purpose. The other pages stay indexable: search engines
+// reach them through the links in the homepage's static HTML.
+export function sitemap() {
   const day = new Date().toISOString().slice(0, 10);
-  const prio = (path) => (path === '/' ? '1.0' : /^\/m\/[^/]+$/.test(path) ? '0.9' : path.includes('/notes/') || path.includes('/tutorials/') ? '0.8' : '0.6');
-  const urls = routes(mods)
-    .map((path) => [path, pageMeta(mods, path)])
-    .filter(([path, meta]) => !meta.noindex && meta.canonical === path)
-    .map(([path]) => `  <url><loc>${abs(path)}</loc><lastmod>${day}</lastmod><changefreq>weekly</changefreq><priority>${prio(path)}</priority></url>`);
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE}</loc><lastmod>${day}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>\n</urlset>\n`;
 }
 
 // ---- Static page content (shown to crawlers and to anyone without JavaScript) ----
@@ -146,7 +143,7 @@ function bodyFor(mods, path, base) {
 
   const p = path.split('/').filter(Boolean);
   if (!p.length || p[0] === 'modules') {
-    const h1 = p.length ? 'All modules' : `${NAME}: Electrical Engineering study notes`;
+    const h1 = p.length ? 'All modules' : `${NAME}: engineering study notes`;
     return `${nav}<main><h1>${esc(h1)}</h1><p>${esc(DESC)}</p><h2>Modules</h2>${modList()}</main>`;
   }
   if (p[0] === 'search') return `${nav}<main><h1>Search</h1><p>Search every chapter of every module.</p>${modList()}</main>`;
@@ -258,7 +255,7 @@ export function seoPlugin() {
     generateBundle() {
       const mods = load();
       this.emitFile({ type: 'asset', fileName: 'llms.txt', source: llmsTxt(mods) });
-      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap(mods) });
+      this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemap() });
     },
     closeBundle() {
       const template = readFileSync(join(outDir, 'index.html'), 'utf8');
